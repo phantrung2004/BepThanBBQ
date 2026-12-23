@@ -1,0 +1,53 @@
+@model BepThanBBQ.Web.Models.ViewModels.Admin.StaffEditVm
+@{
+    ViewData["Title"] = $"Cập Nhật Nhân Sự: {Model.FullName}";
+}
+
+<div class="admin-card p-4" style="max-width:680px;">
+    <form method="post" asp-action="Edit">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label small fw-semibold"></label>
+                <input asp-for="Email" class="form-control bg-light" readonly />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label small fw-semibold"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PhoneNumber" class="form-label small fw-semibold"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="StaffTitle" class="form-label small fw-semibold"></label>
+                <input asp-for="StaffTitle" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Role" class="form-label small fw-semibold"></label>
+                <select asp-for="Role" class="form-select">
+                    <option value="@AppRoles.Staff">Staff</option>
+                    <option value="@AppRoles.Admin">Admin</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="NewPassword" class="form-label small fw-semibold"></label>
+                <input asp-for="NewPassword" class="form-control" />
+                <span asp-validation-for="NewPassword" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label small"></label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-danger rounded-pill px-4">Lưu thay đổi</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">Quay lại</a>
+        </div>
+    </form>
+</div>

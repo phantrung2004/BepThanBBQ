@@ -1,0 +1,66 @@
+@model Reservation
+@{
+    ViewData["Title"] = $"Đặt bàn {Model.ReservationCode}";
+    var tables = ViewBag.Tables as List<DiningTable> ?? new();
+    var st = DisplayFormatHelper.ReservationStatusInfo(Model.Status);
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-dark rounded-pill px-3">&larr; Danh sách đặt bàn</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="admin-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 font-display mb-0">Phiếu Đặt Bàn @Model.ReservationCode</h2>
+                <span class="badge @st.BadgeClass fs-6 fw-normal px-3 py-2">@st.Label</span>
+            </div>
+
+            <div class="row g-3 small">
+                <div class="col-sm-6"><strong>Khách hàng:</strong> @Model.CustomerName</div>
+                <div class="col-sm-6"><strong>Điện thoại:</strong> @Model.PhoneNumber</div>
+                <div class="col-sm-6"><strong>Email:</strong> @(Model.Email ?? "Không có")</div>
+                <div class="col-sm-6"><strong>Thời gian:</strong> @Model.ReservationTime.ToString("HH:mm") — @Model.ReservationDate.ToString("dd/MM/yyyy")</div>
+                <div class="col-sm-6"><strong>Số khách:</strong> @Model.GuestCount người</div>
+                <div class="col-sm-6"><strong>Khu vực yêu cầu:</strong> @DisplayFormatHelper.TableZoneName(Model.PreferredZone)</div>
+                <div class="col-12"><strong>Yêu cầu đặc biệt:</strong> @(string.IsNullOrWhiteSpace(Model.SpecialRequests) ? "Không có" : Model.SpecialRequests)</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="admin-card p-4">
+            <h2 class="h6 font-display mb-3">Xếp Bàn &amp; Cập Nhật Trạng Thái</h2>
+            <form method="post" asp-action="Update">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Gán bàn cụ thể</label>
+                    <select name="DiningTableId" class="form-select">
+                        <option value="">-- Chưa gán bàn / Ghép bàn --</option>
+                        @foreach (var t in tables)
+                        {
+                            <option value="@t.Id" selected="@(Model.DiningTableId == t.Id)">
+                                [@t.TableCode] @t.TableName — @t.Capacity chỗ (@DisplayFormatHelper.TableZoneName(t.Zone))
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Trạng thái</label>
+                    <select name="Status" class="form-select">
+                        @foreach (ReservationStatus s in Enum.GetValues(typeof(ReservationStatus)))
+                        {
+                            <option value="@s" selected="@(Model.Status == s)">@DisplayFormatHelper.ReservationStatusInfo(s).Label</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Ghi chú lễ tân / quản lý</label>
+                    <textarea name="AdminNote" rows="3" class="form-control">@Model.AdminNote</textarea>
+                </div>
+                <button type="submit" class="btn btn-danger rounded-pill w-100">Lưu thông tin</button>
+            </form>
+        </div>
+    </div>
+</div>

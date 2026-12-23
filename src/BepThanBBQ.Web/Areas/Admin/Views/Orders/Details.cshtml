@@ -1,0 +1,128 @@
+@model Order
+@{
+    ViewData["Title"] = $"Đơn hàng {Model.OrderCode}";
+    var st = DisplayFormatHelper.OrderStatusInfo(Model.Status);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-dark rounded-pill px-3">&larr; Danh sách đơn hàng</a>
+    <a asp-action="Print" asp-route-id="@Model.Id" target="_blank" class="btn btn-sm btn-dark rounded-pill px-4">In hóa đơn</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="admin-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="h5 font-display mb-0">@Model.OrderCode</h2>
+                    <div class="small text-warm-muted">Tạo lúc: @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+                <span class="badge @st.BadgeClass fs-6 fw-normal px-3 py-2">@st.Label</span>
+            </div>
+
+            <div class="row g-2 small p-3 rounded-3 bg-light border mb-4">
+                <div class="col-md-6"><strong>Khách hàng:</strong> @Model.CustomerName — @Model.PhoneNumber</div>
+                <div class="col-md-6"><strong>Email:</strong> @(Model.Email ?? "Không có")</div>
+                <div class="col-md-6"><strong>Hình thức:</strong> @DisplayFormatHelper.OrderTypeName(Model.OrderType)</div>
+                <div class="col-md-6"><strong>Thanh toán:</strong> @DisplayFormatHelper.PaymentMethodName(Model.PaymentMethod)</div>
+                <div class="col-12"><strong>Địa chỉ giao:</strong> @(Model.DeliveryAddress ?? "Nhận tại nhà hàng")</div>
+                @if (!string.IsNullOrWhiteSpace(Model.Note))
+                {
+                    <div class="col-12"><strong>Ghi chú khách:</strong> @Model.Note</div>
+                }
+            </div>
+
+            <table class="table table-sm align-middle small">
+                <thead>
+                    <tr>
+                        <th>Món ăn</th>
+                        <th class="text-center">SL</th>
+                        <th class="text-end">Đơn giá</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@item.DishName</div>
+                                @if (!string.IsNullOrWhiteSpace(item.Note))
+                                {
+                                    <div class="text-warm-muted fst-italic">@item.Note</div>
+                                }
+                            </td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">@item.UnitPrice.ToString("N0")đ</td>
+                            <td class="text-end fw-semibold">@item.LineTotal.ToString("N0")đ</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr><td colspan="3" class="text-end">Tạm tính</td><td class="text-end">@Model.SubTotal.ToString("N0")đ</td></tr>
+                    <tr><td colspan="3" class="text-end">Phí giao hàng</td><td class="text-end">@Model.ShippingFee.ToString("N0")đ</td></tr>
+                    @if (Model.DiscountAmount > 0)
+                    {
+                        <tr class="text-success"><td colspan="3" class="text-end">Giảm giá (@Model.PromotionCode)</td><td class="text-end">-@Model.DiscountAmount.ToString("N0")đ</td></tr>
+                    }
+                    <tr><td colspan="3" class="text-end fw-bold">Tổng cộng</td><td class="text-end fw-bold fs-5 text-brick">@Model.TotalAmount.ToString("N0")đ</td></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="admin-card p-4">
+            <h2 class="h6 font-display mb-3">Cập Nhật Trạng Thái</h2>
+            <form method="post" asp-action="UpdateStatus">
+                <input type="hidden" name="OrderId" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Trạng thái đơn hàng</label>
+                    <select name="Status" class="form-select">
+                        @foreach (OrderStatus s in Enum.GetValues(typeof(OrderStatus)))
+                        {
+                            if (DisplayFormatHelper.CanChangeOrderStatus(Model.Status, s, Model.PaymentStatus))
+                            {
+                                <option value="@s" selected="@(Model.Status == s)">@DisplayFormatHelper.OrderStatusInfo(s).Label</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Ghi chú nội bộ</label>
+                    <textarea name="AdminNote" rows="3" class="form-control">@Model.AdminNote</textarea>
+                </div>
+                <button type="submit" class="btn btn-danger rounded-pill w-100">Lưu trạng thái đơn hàng</button>
+            </form>
+            <hr />
+            <div data-live-order-region="admin-payment" data-order-version="@($"{Model.Status}:{Model.PaymentStatus}:{Model.SePayTransactionId}")">
+            @if (!string.IsNullOrWhiteSpace(Model.SePayTransactionId))
+            {
+                <p class="text-success small">SePay đã đối soát giao dịch @Model.SePayTransactionId lúc @(Model.SePayPaidAt?.ToString("dd/MM/yyyy HH:mm:ss")).</p>
+            }
+            <form method="post" asp-action="UpdatePayment">
+                <input type="hidden" name="OrderId" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Trạng thái thanh toán</label>
+                    <p class="@DisplayFormatHelper.PaymentStatusCss(Model.PaymentStatus)">@DisplayFormatHelper.PaymentStatusName(Model.PaymentStatus)</p>
+                    <p class="small text-muted">Chỉ xác nhận đã thanh toán hoặc đã hoàn tiền sau khi kiểm tra giao dịch thực tế.</p>
+                    <select name="PaymentStatus" class="form-select @DisplayFormatHelper.PaymentStatusCss(Model.PaymentStatus)">
+                        @foreach (PaymentStatus p in Enum.GetValues(typeof(PaymentStatus)))
+                        {
+                            if (p == Model.PaymentStatus || (Model.PaymentStatus == PaymentStatus.Unpaid && p == PaymentStatus.Paid && Model.Status != OrderStatus.Cancelled) || (Model.PaymentStatus == PaymentStatus.Paid && p == PaymentStatus.Refunded))
+                            {
+                                <option value="@((int)p)" selected="@(Model.PaymentStatus == p)">@DisplayFormatHelper.PaymentStatusName(p)</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-outline-danger rounded-pill w-100">Lưu thanh toán</button>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/order-live.js" asp-append-version="true"></script>
+}

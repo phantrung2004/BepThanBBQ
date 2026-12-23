@@ -1,0 +1,18 @@
+@model List<DiningTable>
+@{ ViewData["Title"] = "Quản lý bàn ăn"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">Danh sách bàn ăn</h2>
+    <a asp-action="Edit" class="btn btn-primary btn-sm">Thêm bàn</a>
+</div>
+<div class="table-responsive bg-white p-3">
+    <table class="table table-bordered align-middle">
+        <thead><tr><th>Mã bàn</th><th>Tên bàn</th><th>Khu vực</th><th>Sức chứa</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var table in Model)
+        {
+            <tr><td>@table.TableCode</td><td>@table.TableName</td><td>@(table.Zone == TableZone.Indoor ? "Trong nhà" : table.Zone == TableZone.Garden ? "Sân vườn" : "VIP")</td><td>@table.Capacity</td><td>@(table.IsActive ? "Đang sử dụng" : "Ngừng sử dụng")</td><td><a asp-action="Edit" asp-route-id="@table.Id" class="btn btn-outline-secondary btn-sm">Sửa</a></td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<p class="small text-muted">Ngừng sử dụng thay cho xóa bàn để giữ lịch sử đặt bàn.</p>

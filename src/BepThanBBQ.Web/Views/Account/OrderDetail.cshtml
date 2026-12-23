@@ -1,0 +1,120 @@
+@model BepThanBBQ.Web.Models.Entities.Order
+@using BepThanBBQ.Web.Helpers
+@using BepThanBBQ.Web.Models.Enums
+@{
+    ViewData["Title"] = $"Chi tiết đơn {Model.OrderCode} — BẾP THAN BBQ";
+    var st = DisplayFormatHelper.OrderStatusInfo(Model.Status);
+}
+
+<div data-live-order-region="detail" data-order-version="@($"{Model.Status}:{Model.PaymentStatus}")">
+<section class="page-hero" style="padding-bottom:2.5rem;">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb mb-0">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <a asp-controller="Account" asp-action="Orders">Lịch sử đơn hàng</a>
+            <span>/</span>
+            <span class="text-gold">@Model.OrderCode</span>
+        </div>
+    </div>
+</section>
+<div class="container mt-3"><partial name="_VietQrPayment" model="Model" /></div>
+
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-3">
+                <partial name="_AccountSidebar" />
+            </div>
+
+            <div class="col-lg-9">
+                <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 border-bottom mb-4">
+                        <div>
+                            <h1 class="h4 font-display mb-1">Đơn hàng @Model.OrderCode</h1>
+                            <div class="small text-warm-muted">Đặt lúc: @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge @st.BadgeClass fs-6 fw-normal px-3 py-2">@st.Label</span>
+                            @if (Model.Status == OrderStatus.Pending && Model.PaymentStatus == PaymentStatus.Unpaid)
+                            {
+                                <form asp-action="CancelOrder" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn hàng này?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Hủy đơn</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="row g-3 small p-3 rounded-3 bg-cream-soft border mb-4">
+                        <div class="col-md-6"><strong>Người nhận:</strong> @Model.CustomerName — @Model.PhoneNumber</div>
+                        <div class="col-md-6"><strong>Hình thức:</strong> @DisplayFormatHelper.OrderTypeName(Model.OrderType)</div>
+                        <div class="col-md-6"><strong>Thanh toán:</strong> @DisplayFormatHelper.PaymentMethodName(Model.PaymentMethod) (<span class="@DisplayFormatHelper.PaymentStatusCss(Model.PaymentStatus)">@DisplayFormatHelper.PaymentStatusName(Model.PaymentStatus)</span>)</div>
+                        <div class="col-md-6"><strong>Địa chỉ:</strong> @(string.IsNullOrWhiteSpace(Model.DeliveryAddress) ? "Nhận tại nhà hàng" : Model.DeliveryAddress)</div>
+                        @if (!string.IsNullOrWhiteSpace(Model.Note))
+                        {
+                            <div class="col-12"><strong>Ghi chú:</strong> @Model.Note</div>
+                        }
+                    </div>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table align-middle small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Món ăn</th>
+                                    <th class="text-center">SL</th>
+                                    <th class="text-end">Đơn giá</th>
+                                    <th class="text-end">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.OrderItems)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">@item.DishName</div>
+                                            @if (!string.IsNullOrWhiteSpace(item.Note))
+                                            {
+                                                <div class="text-warm-muted fst-italic">@item.Note</div>
+                                            }
+                                        </td>
+                                        <td class="text-center">@item.Quantity</td>
+                                        <td class="text-end">@item.UnitPrice.ToString("N0")đ</td>
+                                        <td class="text-end fw-semibold">@item.LineTotal.ToString("N0")đ</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end text-warm-muted">Tạm tính</td>
+                                    <td class="text-end">@Model.SubTotal.ToString("N0")đ</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="text-end text-warm-muted">Phí giao hàng</td>
+                                    <td class="text-end">@(Model.ShippingFee <= 0 ? "Miễn phí" : $"{Model.ShippingFee:N0}đ")</td>
+                                </tr>
+                                @if (Model.DiscountAmount > 0)
+                                {
+                                    <tr class="text-success">
+                                        <td colspan="3" class="text-end">Giảm giá (@Model.PromotionCode)</td>
+                                        <td class="text-end">-@Model.DiscountAmount.ToString("N0")đ</td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <td colspan="3" class="text-end fw-bold">Tổng cộng</td>
+                                    <td class="text-end fw-bold fs-5 text-brick">@Model.TotalAmount.ToString("N0")đ</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <a asp-action="Orders" class="btn-bbq-outline-dark btn-bbq-sm">&larr; Quay lại danh sách đơn hàng</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+@section Scripts {
+    <script src="~/js/order-live.js" asp-append-version="true"></script>
+}

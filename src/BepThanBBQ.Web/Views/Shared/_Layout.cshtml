@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@(ViewData["MetaDescription"] ?? "BẾP THAN BBQ — Nướng ngon, Tròn vị Việt. Trải nghiệm ẩm thực nướng than hoa Việt Nam cao cấp, nguyên liệu tuyển chọn và không gian ấm cúng.")" />
+    <meta property="og:title" content="@(ViewData["Title"] ?? "BẾP THAN BBQ — Nướng ngon – Tròn vị Việt")" />
+    <meta property="og:description" content="@(ViewData["MetaDescription"] ?? "BẾP THAN BBQ — Nướng ngon, Tròn vị Việt. Đặt bàn trực tuyến và thưởng thức thịt nướng than hoa thượng hạng.")" />
+    <meta property="og:image" content="@(ViewData["OgImage"] ?? "/images/hero/hero-bbq.jpg")" />
+    <meta property="og:type" content="website" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="icon" type="image/svg+xml" href="~/images/brand/favicon.svg" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/animations.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/chat.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/simple.css" asp-append-version="true" />
+</head>
+<body>
+    <form id="bbq-antiforgery-form" class="d-none" method="post">
+        @Html.AntiForgeryToken()
+    </form>
+
+    @await Component.InvokeAsync("Header")
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    @await Component.InvokeAsync("Footer")
+
+    <partial name="_ToastNotifications" />
+
+    <button id="bbq-back-to-top" type="button" class="back-to-top-btn" aria-label="Quay lên đầu trang" title="Lên đầu trang">
+        &#8593;
+    </button>
+
+    <partial name="_ChatWidget" />
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/cart.js" asp-append-version="true"></script>
+    <script src="~/js/menu.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

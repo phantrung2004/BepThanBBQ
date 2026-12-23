@@ -1,0 +1,88 @@
+@model BepThanBBQ.Web.Models.ViewModels.Account.OrderHistoryViewModel
+@using BepThanBBQ.Web.Helpers
+@using BepThanBBQ.Web.Models.Enums
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng — BẾP THAN BBQ";
+    var orderVersion = string.Join("|", Model.Orders.Select(o => $"{o.Id}:{o.Status}:{o.PaymentStatus}"));
+}
+
+<section class="page-hero" style="padding-bottom:2.5rem;">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb mb-0">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span class="text-gold">Lịch sử đơn hàng</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-3">
+                <partial name="_AccountSidebar" />
+            </div>
+
+            <div class="col-lg-9" data-live-order-region="history" data-order-version="@orderVersion">
+                <div class="p-4 bg-white rounded-4 border shadow-sm">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                        <h1 class="h4 font-display mb-0">Đơn Hàng Của Tôi (@Model.Orders.Count)</h1>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-action="Orders" class="filter-pill py-1 px-3 small @(Model.StatusFilter is null ? "active" : "")">Tất cả</a>
+                            <a asp-action="Orders" asp-route-status="@OrderStatus.Pending" class="filter-pill py-1 px-3 small @(Model.StatusFilter == OrderStatus.Pending ? "active" : "")">Chờ xác nhận</a>
+                            <a asp-action="Orders" asp-route-status="@OrderStatus.Confirmed" class="filter-pill py-1 px-3 small @(Model.StatusFilter == OrderStatus.Confirmed ? "active" : "")">Đã xác nhận</a>
+                            <a asp-action="Orders" asp-route-status="@OrderStatus.Completed" class="filter-pill py-1 px-3 small @(Model.StatusFilter == OrderStatus.Completed ? "active" : "")">Hoàn tất</a>
+                            <a asp-action="Orders" asp-route-status="@OrderStatus.Cancelled" class="filter-pill py-1 px-3 small @(Model.StatusFilter == OrderStatus.Cancelled ? "active" : "")">Đã hủy</a>
+                        </div>
+                    </div>
+
+                    @if (Model.Orders.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Mã đơn</th>
+                                        <th>Ngày đặt</th>
+                                        <th>Món ăn</th>
+                                        <th class="text-end">Tổng tiền</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thanh toán</th>
+                                        <th class="text-end">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var o in Model.Orders)
+                                    {
+                                        var st = DisplayFormatHelper.OrderStatusInfo(o.Status);
+                                        <tr>
+                                            <td class="fw-bold text-brick">@o.OrderCode</td>
+                                            <td>@o.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>@o.OrderItems.Sum(i => i.Quantity) món</td>
+                                            <td class="text-end fw-bold">@o.TotalAmount.ToString("N0")đ</td>
+                                            <td><span class="badge @st.BadgeClass">@st.Label</span></td>
+                                            <td><span class="@DisplayFormatHelper.PaymentStatusCss(o.PaymentStatus)">@DisplayFormatHelper.PaymentStatusName(o.PaymentStatus)</span></td>
+                                            <td class="text-end">
+                                                <a asp-action="OrderDetail" asp-route-id="@o.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3">Chi tiết</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 text-warm-muted">
+                            <p class="mb-3">Bạn chưa có đơn hàng nào trong mục này.</p>
+                            <a asp-controller="Menu" asp-action="Index" class="btn-bbq-primary btn-bbq-sm">Đặt món ngay</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script src="~/js/order-live.js" asp-append-version="true"></script>
+}

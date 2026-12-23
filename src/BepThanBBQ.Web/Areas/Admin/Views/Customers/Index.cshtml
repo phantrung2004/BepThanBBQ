@@ -1,0 +1,61 @@
+@model List<BepThanBBQ.Web.Models.ViewModels.Admin.CustomerRowVm>
+@{
+    ViewData["Title"] = "Quản Lý Khách Hàng";
+}
+
+<div class="admin-card p-3 mb-4">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small fw-semibold">Tìm khách hàng</label>
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control form-control-sm" placeholder="Tên, email hoặc SĐT..." />
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-dark btn-sm flex-grow-1">Tìm</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa</a>
+        </div>
+    </form>
+</div>
+
+<div class="admin-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Khách hàng</th>
+                    <th>Liên hệ</th>
+                    <th class="text-center">Số đơn</th>
+                    <th class="text-end">Tổng chi tiêu</th>
+                    <th class="text-center">Đặt bàn</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@c.FullName</td>
+                        <td>
+                            <div>@c.Email</div>
+                            <div class="text-warm-muted">@c.PhoneNumber</div>
+                        </td>
+                        <td class="text-center">@c.OrderCount</td>
+                        <td class="text-end fw-bold text-brick">@c.TotalSpent.ToString("N0")đ</td>
+                        <td class="text-center">@c.ReservationCount</td>
+                        <td>
+                            <span class="badge @(c.IsActive ? "bg-success" : "bg-danger")">@(c.IsActive ? "Hoạt động" : "Đang khóa")</span>
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3">Chi tiết</a>
+                            <form asp-action="ToggleLock" asp-route-id="@c.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm @(c.IsActive ? "btn-outline-danger" : "btn-outline-success") rounded-pill px-3">
+                                    @(c.IsActive ? "Khóa" : "Mở khóa")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

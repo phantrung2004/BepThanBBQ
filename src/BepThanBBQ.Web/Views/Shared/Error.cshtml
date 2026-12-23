@@ -1,0 +1,35 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Đã xảy ra sự cố — BẾP THAN BBQ";
+}
+
+<section class="page-hero" style="padding-bottom:2.5rem;">
+    <div class="container page-hero__inner text-center">
+        <div class="section-eyebrow">THÔNG BÁO HỆ THỐNG</div>
+        <h1 class="display-5 font-display text-white mb-0">Rất Tiếc, Đã Có Sự Cố Xảy Ra</h1>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container text-center">
+        <div class="mx-auto bg-white rounded-4 border p-4 p-md-5 shadow-sm" style="max-width:600px;">
+            <div class="fs-1 text-brick mb-3">&#128293;</div>
+            <h2 class="h4 font-display mb-2">Hệ thống tạm thời gián đoạn</h2>
+            <p class="text-warm-muted mb-4">
+                Yêu cầu của bạn chưa thể hoàn tất ngay lúc này. Vui lòng thử lại sau ít phút hoặc liên hệ hotline <strong>1900 8686</strong> để được hỗ trợ đặt bàn &amp; đặt món nhanh.
+            </p>
+
+            @if (Model?.ShowRequestId == true)
+            {
+                <div class="small text-warm-muted mb-4">
+                    Mã tham chiếu: <code>@Model.RequestId</code>
+                </div>
+            }
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a asp-controller="Home" asp-action="Index" class="btn-bbq-primary">Về trang chủ</a>
+                <a asp-controller="Menu" asp-action="Index" class="btn-bbq-outline-dark">Xem thực đơn</a>
+            </div>
+        </div>
+    </div>
+</section>

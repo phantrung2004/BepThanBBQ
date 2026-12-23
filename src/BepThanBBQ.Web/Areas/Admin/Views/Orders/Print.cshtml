@@ -1,0 +1,60 @@
+@model Order
+@{
+    ViewData["Title"] = $"In hóa đơn {Model.OrderCode}";
+}
+
+<div class="admin-card p-4 mx-auto" style="max-width:680px;">
+    <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+        <div>
+            <h2 class="h4 font-display mb-1">BẾP THAN BBQ</h2>
+            <div class="small text-warm-muted">Nướng ngon – Tròn vị Việt</div>
+        </div>
+        <div class="text-end small">
+            <div class="fw-bold">@Model.OrderCode</div>
+            <div>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+        </div>
+    </div>
+
+    <div class="small mb-3">
+        <div><strong>Khách hàng:</strong> @Model.CustomerName — @Model.PhoneNumber</div>
+        <div><strong>Địa chỉ:</strong> @(Model.DeliveryAddress ?? "Tại nhà hàng")</div>
+        <div><strong>Thanh toán:</strong> @DisplayFormatHelper.PaymentMethodName(Model.PaymentMethod)</div>
+    </div>
+
+    <table class="table table-sm small mb-3">
+        <thead>
+            <tr>
+                <th>Món</th>
+                <th class="text-center">SL</th>
+                <th class="text-end">Đơn giá</th>
+                <th class="text-end">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderItems)
+            {
+                <tr>
+                    <td>@item.DishName</td>
+                    <td class="text-center">@item.Quantity</td>
+                    <td class="text-end">@item.UnitPrice.ToString("N0")đ</td>
+                    <td class="text-end">@item.LineTotal.ToString("N0")đ</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr><td colspan="3" class="text-end">Tạm tính</td><td class="text-end">@Model.SubTotal.ToString("N0")đ</td></tr>
+            <tr><td colspan="3" class="text-end">Phí giao hàng</td><td class="text-end">@Model.ShippingFee.ToString("N0")đ</td></tr>
+            @if (Model.DiscountAmount > 0)
+            {
+                <tr><td colspan="3" class="text-end">Giảm giá</td><td class="text-end">-@Model.DiscountAmount.ToString("N0")đ</td></tr>
+            }
+            <tr><td colspan="3" class="text-end fw-bold">TỔNG CỘNG</td><td class="text-end fw-bold fs-6">@Model.TotalAmount.ToString("N0")đ</td></tr>
+        </tfoot>
+    </table>
+
+    <div class="text-center small text-warm-muted pt-2 border-top">Cảm ơn quý khách đã thưởng thức tại BẾP THAN BBQ!</div>
+
+    <div class="text-center mt-4 no-print">
+        <button type="button" onclick="window.print()" class="btn btn-dark rounded-pill px-4">In ngay</button>
+    </div>
+</div>

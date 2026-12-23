@@ -1,0 +1,36 @@
+@model BepThanBBQ.Web.Models.ViewModels.Menu.DishDetailViewModel
+<section class="section-pad bg-cream" id="dish-reviews">
+    <div class="container">
+        <div class="section-eyebrow">TRẢI NGHIỆM KHÁCH HÀNG</div>
+        <h2 class="section-title">Đánh giá &amp; bình luận món ăn</h2>
+        <p class="fs-5"><span style="color:#a76a14">★</span> @Model.AverageRating.ToString("0.0") / 5 · @Model.ReviewCount đánh giá</p>
+        @if (TempData["ReviewMessage"] is string notice) { <div class="alert alert-info">@notice</div> }
+        @if (Model.CanReview)
+        {
+            <form asp-controller="Reviews" asp-action="Save" method="post" class="p-4 border rounded-4 mb-4 bg-white">
+                <input type="hidden" name="dishId" value="@Model.Dish.Id" />
+                <label for="review-rating" class="form-label fw-semibold">Số sao</label>
+                <select id="review-rating" name="rating" class="form-select mb-3" required>
+                    @for (int n = 5; n >= 1; n--) { <option value="@n" selected="@(Model.OwnReview?.Rating == n)">@n sao</option> }
+                </select>
+                <label for="review-comment" class="form-label fw-semibold">Bình luận của bạn</label>
+                <textarea id="review-comment" name="comment" class="form-control mb-3" rows="3" maxlength="1000" required>@Model.OwnReview?.Comment</textarea>
+                <button class="btn-bbq-primary" type="submit">@(Model.OwnReview == null ? "Gửi đánh giá" : "Cập nhật đánh giá")</button>
+                @if (Model.OwnReview?.IsVisible == false) { <p class="small mt-2">Đánh giá đang bị quản trị viên ẩn.</p> }
+            </form>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        { <p><a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Đăng nhập</a> để đánh giá món đã mua.</p> }
+        else { <p>Bạn có thể đánh giá sau khi đơn hàng có món này hoàn thành.</p> }
+        @if (Model.Reviews.Count == 0) { <p class="text-warm-muted">Chưa có đánh giá công khai.</p> }
+        @foreach (var review in Model.Reviews)
+        {
+            <article class="border rounded-3 bg-white p-3 mb-3">
+                <div class="d-flex flex-wrap justify-content-between"><strong>@review.User.FullName</strong><small>@review.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small></div>
+                <div style="color:#a76a14" aria-label="@review.Rating trên 5 sao">@(new string('★', review.Rating))@(new string('☆', 5-review.Rating))</div>
+                <p class="mb-0" style="white-space:pre-wrap;overflow-wrap:anywhere">@review.Comment</p>
+            </article>
+        }
+        @if (Model.ReviewCount > 30) { <p class="small">Hiển thị 30 đánh giá mới nhất.</p> }
+    </div>
+</section>

@@ -1,0 +1,10 @@
+<div id="bbq-chat" class="bbq-chat" data-endpoint="@Url.Action("Ask", "Chat", new { area = "" })">
+    <button type="button" id="bbq-chat-toggle" class="bbq-chat-toggle" aria-expanded="false" aria-controls="bbq-chat-panel">💬 Tư vấn AI</button>
+    <section id="bbq-chat-panel" class="bbq-chat-panel" hidden aria-label="Trợ lý Bếp Than BBQ">
+        <header class="bbq-chat-head"><div><strong>Trợ lý BẾP THAN BBQ</strong><small id="bbq-chat-mode">Tư vấn món ăn &amp; đặt bàn</small></div><button type="button" id="bbq-chat-close" aria-label="Đóng chatbot">×</button></header>
+        <div id="bbq-chat-log" class="bbq-chat-log" role="log" aria-live="polite"><div class="bbq-chat-msg bot">Xin chào! Bạn muốn ăn gì hôm nay? Mình có thể gợi ý món, tư vấn ngân sách hoặc hướng dẫn đặt bàn.</div></div>
+        <div class="bbq-chat-quick"><button type="button">Gợi ý món ngon</button><button type="button">Món dưới 300k</button><button type="button">Đặt bàn</button><button type="button">Khuyến mãi</button></div>
+        <form id="bbq-chat-form" class="bbq-chat-form"><input id="bbq-chat-input" maxlength="1000" required autocomplete="off" placeholder="Nhập câu hỏi..." aria-label="Câu hỏi"/><button type="submit">Gửi</button></form>
+        <small class="bbq-chat-note">Không nhập thông tin cá nhân hoặc thanh toán. AI có thể nhầm; hãy xác nhận khi đặt món. <a href="/thuc-don">Thực đơn</a> · <a href="/dat-ban">Đặt bàn</a></small>
+    </section>
+</div>

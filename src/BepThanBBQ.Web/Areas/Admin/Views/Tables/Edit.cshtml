@@ -1,0 +1,13 @@
+@model DiningTable
+@{ ViewData["Title"] = Model.Id == 0 ? "Thêm bàn ăn" : "Sửa bàn ăn"; }
+<form asp-action="Edit" method="post" class="bg-white p-3" style="max-width: 620px">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="TableCode">Mã bàn</label><input asp-for="TableCode" class="form-control" required maxlength="20" /></div>
+    <div class="mb-3"><label asp-for="TableName">Tên bàn</label><input asp-for="TableName" class="form-control" required maxlength="80" /></div>
+    <div class="mb-3"><label asp-for="Zone">Khu vực</label><select asp-for="Zone" class="form-select"><option value="1">Trong nhà</option><option value="2">Sân vườn</option><option value="3">VIP</option></select></div>
+    <div class="mb-3"><label asp-for="Capacity">Sức chứa</label><input asp-for="Capacity" type="number" min="1" max="100" class="form-control" required /></div>
+    <div class="mb-3"><label asp-for="Notes">Ghi chú</label><textarea asp-for="Notes" maxlength="250" class="form-control"></textarea></div>
+    <div class="form-check mb-3"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label">Đang sử dụng</label></div>
+    <button type="submit" class="btn btn-primary">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

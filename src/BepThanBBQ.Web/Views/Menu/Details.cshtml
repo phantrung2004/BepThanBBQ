@@ -1,0 +1,167 @@
+@model BepThanBBQ.Web.Models.ViewModels.Menu.DishDetailViewModel
+@{
+    var dish = Model.Dish;
+    ViewData["Title"] = $"{dish.Name} — BẾP THAN BBQ";
+    ViewData["MetaDescription"] = dish.ShortDescription ?? dish.Name;
+
+    var spiceText = dish.SpiceLevel switch
+    {
+        1 => "Cay nhẹ",
+        2 => "Cay vừa",
+        3 => "Cay nồng",
+        _ => "Không cay"
+    };
+}
+
+<section class="page-hero" style="padding-bottom: 2.5rem;">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb mb-0">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <a asp-controller="Menu" asp-action="Index">Thực đơn</a>
+            <span>/</span>
+            <a asp-controller="Menu" asp-action="Index" asp-route-category="@dish.Category?.Slug">@dish.Category?.Name</a>
+            <span>/</span>
+            <span class="text-gold">@dish.Name</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad-sm bg-white-pure">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <!-- Gallery -->
+            <div class="col-lg-6" data-reveal="left">
+                <img id="detail-main-image"
+                     src="@Model.GalleryImages.First()"
+                     alt="@dish.Name"
+                     class="detail-main-img mb-3"
+                     onerror="this.onerror=null;this.src='/images/dishes/dish-combo.jpg';" />
+
+                @if (Model.GalleryImages.Count > 1)
+                {
+                    <div class="d-flex flex-wrap gap-2">
+                        @for (var i = 0; i < Model.GalleryImages.Count; i++)
+                        {
+                            <button type="button"
+                                    class="detail-thumb-btn js-gallery-thumb @(i == 0 ? "active" : "")"
+                                    data-image-src="@Model.GalleryImages[i]">
+                                <img src="@Model.GalleryImages[i]" alt="@dish.Name" />
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- Dish Info & Add to Cart -->
+            <div class="col-lg-6" data-reveal="right">
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="bbq-badge bbq-badge--gold">@dish.Category?.Name</span>
+                    @if (dish.IsBestSeller)
+                    {
+                        <span class="bbq-badge bbq-badge--hot">Bán chạy</span>
+                    }
+                    @if (dish.IsNew)
+                    {
+                        <span class="bbq-badge bbq-badge--new">Món mới</span>
+                    }
+                </div>
+
+                <h1 class="display-6 font-display mb-3">@dish.Name</h1>
+
+                <div class="d-flex align-items-baseline gap-3 mb-3">
+                    <span class="fs-2 fw-bold text-brick">@dish.Price.ToString("N0")đ</span>
+                    @if (dish.OriginalPrice.HasValue && dish.OriginalPrice.Value > dish.Price)
+                    {
+                        <span class="fs-5 text-warm-muted text-decoration-line-through">@dish.OriginalPrice.Value.ToString("N0")đ</span>
+                    }
+                </div>
+
+                <p class="text-warm-muted mb-4">@dish.ShortDescription</p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-cream-soft border">
+                            <div class="small text-warm-muted">Khẩu phần</div>
+                            <div class="fw-semibold">@(dish.ServingSize ?? "Tiêu chuẩn")</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-cream-soft border">
+                            <div class="small text-warm-muted">Độ cay</div>
+                            <div class="fw-semibold">@spiceText</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="detail-dish-note" class="form-label small fw-semibold text-warm-muted">Ghi chú món ăn (không bắt buộc)</label>
+                    <input id="detail-dish-note" type="text" class="form-control rounded-3" maxlength="200" placeholder="VD: Ít cay, để riêng sốt chấm, nướng chín kỹ..." />
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                    <div class="qty-stepper js-qty-stepper">
+                        <button type="button" data-step="dec" aria-label="Giảm số lượng">&minus;</button>
+                        <input id="detail-dish-qty" type="number" value="1" min="1" max="50" readonly aria-label="Số lượng" />
+                        <button type="button" data-step="inc" aria-label="Tăng số lượng">+</button>
+                    </div>
+
+                    @if (dish.IsAvailable)
+                    {
+                        <button type="button"
+                                class="btn-bbq-primary flex-grow-1 js-add-to-cart"
+                                data-dish-id="@dish.Id"
+                                data-qty-input="#detail-dish-qty"
+                                data-note-input="#detail-dish-note">
+                            Thêm vào giỏ hàng
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-secondary rounded-pill px-4 flex-grow-1" disabled>Tạm hết món</button>
+                    }
+
+                    <a href="/dat-ban" class="btn-bbq-outline-dark">Đặt bàn thưởng thức</a>
+                </div>
+
+                <div class="p-4 rounded-4 bg-cream border">
+                    <h2 class="h5 font-display mb-2">Mô tả hương vị &amp; Chế biến</h2>
+                    <p class="small text-warm-muted mb-2">
+                        @(string.IsNullOrWhiteSpace(dish.Description) ? dish.ShortDescription : dish.Description)
+                    </p>
+                    <div class="small text-warm-muted">
+                        Cần tư vấn đặt tiệc nhóm lớn? Gọi ngay hotline <strong class="text-brick">@Model.Hotline</strong>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<partial name="_Reviews" model="Model" />
+
+@if (Model.RelatedDishes.Any())
+{
+    <section class="section-pad bg-cream-soft">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-4" data-reveal="up">
+                <div>
+                    <div class="section-eyebrow">GỢI Ý THƯỞNG THỨC CÙNG</div>
+                    <h2 class="section-title mb-0">Món Ăn Liên Quan</h2>
+                </div>
+                <a asp-controller="Menu" asp-action="Index" class="fw-semibold text-brick">Xem thêm &rarr;</a>
+            </div>
+
+            <div class="row g-4">
+                @{ var idx = 0; }
+                @foreach (var item in Model.RelatedDishes)
+                {
+                    idx++;
+                    <div class="col-12 col-sm-6 col-lg-3" data-reveal="up" data-reveal-delay="@idx">
+                        <partial name="_DishCard" model="item" />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

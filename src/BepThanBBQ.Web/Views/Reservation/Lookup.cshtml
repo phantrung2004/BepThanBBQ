@@ -1,0 +1,69 @@
+@model BepThanBBQ.Web.Models.ViewModels.Reservation.ReservationLookupViewModel
+@using BepThanBBQ.Web.Helpers
+@{
+    ViewData["Title"] = "Tra cứu đặt bàn — BẾP THAN BBQ";
+}
+
+<section class="page-hero">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <a asp-controller="Reservation" asp-action="Index">Đặt bàn</a>
+            <span>/</span>
+            <span class="text-gold">Tra cứu</span>
+        </div>
+        <h1 class="display-5 font-display text-white mb-2">Tra Cứu Thông Tin Đặt Bàn</h1>
+        <p class="text-cream-muted mb-0">Nhập chính xác mã đặt bàn và số điện thoại đã đăng ký để xem chi tiết.</p>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="mx-auto p-4 p-md-5 rounded-4 bg-white border shadow-sm mb-4" style="max-width:680px;">
+            <form method="get" asp-controller="Reservation" asp-action="Lookup" class="row g-3">
+                <div class="col-md-6">
+                    <label for="lookup-code" class="form-label small fw-semibold">Mã đặt bàn</label>
+                    <input id="lookup-code" type="text" name="code" value="@Model.Code" class="form-control" placeholder="BTB-20261129-1001" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="lookup-phone" class="form-label small fw-semibold">Số điện thoại</label>
+                    <input id="lookup-phone" type="text" name="phone" value="@Model.PhoneNumber" class="form-control" placeholder="0909888777" required />
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn-bbq-primary">Tra cứu đặt bàn</button>
+                </div>
+            </form>
+        </div>
+
+        @if (Model.HasSearched)
+        {
+            if (Model.Result is not null)
+            {
+                var r = Model.Result;
+                var (statusLabel, badgeClass) = DisplayFormatHelper.ReservationStatusInfo(r.Status);
+                <div class="mx-auto p-4 rounded-4 bg-white border shadow-sm" style="max-width:680px;">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <h2 class="h5 font-display mb-0 text-brick">@r.ReservationCode</h2>
+                        <span class="badge @badgeClass rounded-pill px-3 py-2">@statusLabel</span>
+                    </div>
+                    <div class="row g-2 small">
+                        <div class="col-6"><strong>Khách hàng:</strong> @r.CustomerName</div>
+                        <div class="col-6"><strong>Số khách:</strong> @r.GuestCount người</div>
+                        <div class="col-6"><strong>Thời gian:</strong> @r.ReservationDate.ToString("dd/MM/yyyy") - @r.ReservationTime.ToString("HH:mm")</div>
+                        <div class="col-6"><strong>Khu vực:</strong> @DisplayFormatHelper.TableZoneName(r.PreferredZone)</div>
+                        <div class="col-12"><strong>Bàn xếp:</strong> @(r.DiningTable?.TableName ?? "Đang sắp xếp")</div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="mx-auto p-4 rounded-4 bg-white border text-center" style="max-width:680px;">
+                    <h2 class="h5 font-display mb-2">Không tìm thấy lịch đặt bàn phù hợp</h2>
+                    <p class="small text-warm-muted mb-3">Vui lòng kiểm tra lại cả mã đặt bàn và số điện thoại chính xác.</p>
+                    <a asp-controller="Reservation" asp-action="Index" class="btn-bbq-outline-dark btn-bbq-sm">Đặt bàn mới</a>
+                </div>
+            }
+        }
+    </div>
+</section>

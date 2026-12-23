@@ -1,0 +1,110 @@
+@model BepThanBBQ.Web.Models.ViewModels.Admin.RevenueReportViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Báo Cáo Doanh Thu";
+    var labelsJson = JsonSerializer.Serialize(Model.DailyLabels);
+    var valuesJson = JsonSerializer.Serialize(Model.DailyRevenue);
+}
+
+<div class="admin-card p-3 mb-4">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Từ ngày</label>
+            <input type="date" name="fromDate" value="@Model.FromDate.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Đến ngày</label>
+            <input type="date" name="toDate" value="@Model.ToDate.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-6 d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-dark btn-sm px-4">Xem báo cáo</button>
+            <a asp-action="ExportCsv"
+               asp-route-fromDate="@Model.FromDate.ToString("yyyy-MM-dd")"
+               asp-route-toDate="@Model.ToDate.ToString("yyyy-MM-dd")"
+               class="btn btn-success btn-sm px-4">
+                Xuất file CSV (Excel)
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="admin-kpi-card admin-kpi-card--brick">
+            <div class="small text-warm-muted">Tổng doanh thu (trừ đơn hủy)</div>
+            <div class="admin-kpi-value text-brick">@Model.TotalRevenue.ToString("N0")đ</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="admin-kpi-card">
+            <div class="small text-warm-muted">Giá trị đơn trung bình (AOV)</div>
+            <div class="admin-kpi-value">@Model.AverageOrderValue.ToString("N0")đ</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="admin-kpi-card admin-kpi-card--dark">
+            <div class="small text-warm-muted">Tổng đơn / Hoàn tất / Hủy</div>
+            <div class="admin-kpi-value">@Model.TotalOrders <span class="fs-6 fw-normal">(@Model.CompletedOrders / @Model.CancelledOrders)</span></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="admin-kpi-card">
+            <div class="small text-warm-muted">Tổng giá trị voucher đã giảm</div>
+            <div class="admin-kpi-value">@Model.TotalDiscountGiven.ToString("N0")đ</div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-card p-4 mb-4">
+    <h2 class="h6 font-display mb-3">Biểu Đồ Doanh Thu Theo Ngày</h2>
+    <div style="height:300px;">
+        <canvas data-chart-type="line"
+                data-labels="@labelsJson"
+                data-values="@valuesJson"
+                data-series-label="Doanh thu (VNĐ)"></canvas>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="admin-card p-4 h-100">
+            <h2 class="h6 font-display mb-3">Doanh Thu Theo Danh Mục</h2>
+            <div class="table-responsive">
+                <table class="table table-sm small mb-0">
+                    <thead><tr><th>Danh mục</th><th class="text-center">SL bán</th><th class="text-end">Doanh thu</th></tr></thead>
+                    <tbody>
+                        @foreach (var c in Model.CategoryRevenues)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@c.CategoryName</td>
+                                <td class="text-center">@c.ItemsSold</td>
+                                <td class="text-end fw-bold text-brick">@c.Revenue.ToString("N0")đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="admin-card p-4 h-100">
+            <h2 class="h6 font-display mb-3">Top 10 Món Ăn Doanh Thu Cao Nhất</h2>
+            <div class="table-responsive">
+                <table class="table table-sm small mb-0">
+                    <thead><tr><th>Món ăn</th><th class="text-center">SL bán</th><th class="text-end">Doanh thu</th></tr></thead>
+                    <tbody>
+                        @foreach (var d in Model.TopDishes)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@d.DishName</td>
+                                <td class="text-center">@d.QuantitySold</td>
+                                <td class="text-end fw-bold text-brick">@d.Revenue.ToString("N0")đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

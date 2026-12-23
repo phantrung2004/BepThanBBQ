@@ -1,0 +1,55 @@
+@model BepThanBBQ.Web.Models.ViewModels.Account.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập — BẾP THAN BBQ";
+}
+
+<section class="page-hero" style="padding-bottom:2.5rem;">
+    <div class="container page-hero__inner text-center">
+        <div class="section-eyebrow">THÀNH VIÊN BẾP THAN BBQ</div>
+        <h1 class="display-6 font-display text-white mb-0">Đăng Nhập Tài Khoản</h1>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="auth-card p-4 p-md-5" data-reveal="scale">
+            <h2 class="h4 font-display mb-1 text-center">Chào Mừng Trở Lại</h2>
+            <p class="small text-warm-muted text-center mb-4">Đăng nhập để theo dõi đơn hàng, quản lý đặt bàn và nhận ưu đãi thành viên.</p>
+
+            <form method="post" asp-controller="Account" asp-action="Login" novalidate>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label small fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" placeholder="khachhang@bepthanbbq.vn" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label small fw-semibold"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label small"></label>
+                </div>
+
+                <button type="submit" class="btn-bbq-primary w-100 mb-3">Đăng nhập</button>
+            </form>
+
+            <div class="text-center small text-warm-muted pt-3 border-top">
+                Chưa có tài khoản?
+                <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl" class="fw-semibold text-brick text-decoration-underline">
+                    Đăng ký ngay
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

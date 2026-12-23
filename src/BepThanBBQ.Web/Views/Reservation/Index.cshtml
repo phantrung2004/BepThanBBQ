@@ -1,0 +1,151 @@
+@model BepThanBBQ.Web.Models.ViewModels.Reservation.ReservationFormViewModel
+@using BepThanBBQ.Web.Helpers
+@using BepThanBBQ.Web.Models.Enums
+@{
+    ViewData["Title"] = "Đặt bàn trực tuyến — BẾP THAN BBQ";
+    string[] timeSlots = ["11:00", "11:30", "12:00", "12:30", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"];
+}
+
+<section class="page-hero">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span class="text-gold">Đặt bàn</span>
+        </div>
+        <h1 class="display-5 font-display text-white mb-2">Đặt Bàn Giữ Chỗ Trước</h1>
+        <p class="text-cream-muted mb-0" style="max-width:640px;">
+            Chủ động chọn ngày, khung giờ và khu vực bàn yêu thích để trải nghiệm bữa tiệc nướng than hoa trọn vẹn nhất.
+        </p>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-8" data-reveal="left">
+                <div class="p-4 p-md-5 rounded-4 bg-white border shadow-sm">
+                    <h2 class="h3 font-display mb-1">Thông Tin Đặt Bàn</h2>
+                    <p class="small text-warm-muted mb-4">Vui lòng điền thông tin bên dưới. Hệ thống sẽ giữ bàn trước 15 phút so với giờ hẹn.</p>
+
+                    <form method="post" asp-controller="Reservation" asp-action="Index" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger small rounded-3"></div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="CustomerName" class="form-label small fw-semibold"></label>
+                                <input asp-for="CustomerName" class="form-control" placeholder="Nguyễn Văn A" />
+                                <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label small fw-semibold"></label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="0909 888 777" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Email" class="form-label small fw-semibold"></label>
+                                <input asp-for="Email" class="form-control" placeholder="email@example.com (để nhận mã xác nhận)" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="ReservationDate" class="form-label small fw-semibold"></label>
+                                <input asp-for="ReservationDate" type="date" min="@VnTime.Today.ToString("yyyy-MM-dd")" class="form-control" />
+                                <span asp-validation-for="ReservationDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="ReservationTime" class="form-label small fw-semibold"></label>
+                                <input asp-for="ReservationTime" type="time" min="10:30" max="21:30" class="form-control" />
+                                <span asp-validation-for="ReservationTime" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="GuestCount" class="form-label small fw-semibold"></label>
+                                <input asp-for="GuestCount" type="number" min="1" max="30" class="form-control" />
+                                <span asp-validation-for="GuestCount" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Chọn nhanh khung giờ</label>
+                            <div class="time-slot-grid">
+                                @foreach (var slot in timeSlots)
+                                {
+                                    <button type="button" class="time-slot-pill js-time-pill" data-time="@slot">@slot</button>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Chọn khu vực chỗ ngồi</label>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="zone-option-card js-zone-card">
+                                        <input type="radio" asp-for="PreferredZone" value="@TableZone.Indoor" class="d-none" />
+                                        <div class="fw-bold font-display text-brick mb-1">Trong Nhà</div>
+                                        <div class="small text-warm-muted">@Model.IndoorTableCount bàn điều hòa, bếp hút khói âm bàn</div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="zone-option-card js-zone-card">
+                                        <input type="radio" asp-for="PreferredZone" value="@TableZone.Garden" class="d-none" />
+                                        <div class="fw-bold font-display text-brick mb-1">Sân Vườn</div>
+                                        <div class="small text-warm-muted">@Model.GardenTableCount bàn thoáng mát dưới đèn lồng</div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="zone-option-card js-zone-card">
+                                        <input type="radio" asp-for="PreferredZone" value="@TableZone.VipRoom" class="d-none" />
+                                        <div class="fw-bold font-display text-brick mb-1">Phòng VIP</div>
+                                        <div class="small text-warm-muted">@Model.VipTableCount phòng riêng tư (10–16 khách)</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="SpecialRequests" class="form-label small fw-semibold"></label>
+                            <textarea asp-for="SpecialRequests" rows="3" class="form-control" placeholder="VD: Bàn gần cửa sổ, chuẩn bị ghế trẻ em, trang trí sinh nhật..."></textarea>
+                            <span asp-validation-for="SpecialRequests" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn-bbq-primary w-100 py-3">
+                            Xác nhận đặt bàn ngay
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4 d-grid gap-4" data-reveal="right">
+                <div class="p-4 rounded-4 bg-charcoal text-light border border-warning-subtle">
+                    <div class="section-eyebrow">HỖ TRỢ ĐẶT BÀN</div>
+                    <h2 class="h4 font-display text-white mb-3">@Model.Address</h2>
+                    <ul class="list-unstyled small text-cream-muted d-grid gap-2 mb-3">
+                        <li><strong class="text-gold">Giờ phục vụ:</strong> @Model.OpeningHours</li>
+                        <li><strong class="text-gold">Nhận đặt bàn:</strong> 10:30 – 21:30</li>
+                        <li><strong class="text-gold">Hotline đoàn trên 30 khách:</strong> <a href="tel:@Model.Hotline.Replace(" ", "")" class="text-gold fw-bold">@Model.Hotline</a></li>
+                    </ul>
+                    <div class="small text-cream-muted border-top border-secondary border-opacity-25 pt-3">
+                        Nếu đi nhóm đông hoặc cần trang trí tiệc riêng, vui lòng ghi chú hoặc gọi trực tiếp để nhà hàng chuẩn bị chu đáo nhất.
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-4 bg-white border shadow-sm">
+                    <h3 class="h5 font-display mb-2">Tra Cứu Lịch Đặt Bàn</h3>
+                    <p class="small text-warm-muted mb-3">Bạn đã đặt bàn trước đó? Nhập mã đặt bàn và số điện thoại để kiểm tra trạng thái.</p>
+                    <form method="get" asp-controller="Reservation" asp-action="Lookup" class="d-grid gap-2">
+                        <input type="text" name="code" class="form-control form-control-sm" placeholder="Mã đặt bàn (VD: BTB-20261129-1001)" required />
+                        <input type="text" name="phone" class="form-control form-control-sm" placeholder="Số điện thoại đã đặt" required />
+                        <button type="submit" class="btn-bbq-outline-dark btn-bbq-sm">Tra cứu ngay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/reservation.js" asp-append-version="true"></script>
+}

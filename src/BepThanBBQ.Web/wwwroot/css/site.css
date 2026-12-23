@@ -1,0 +1,756 @@
+/* ==========================================================================
+   BẾP THAN BBQ — LAYOUT & PAGE-SPECIFIC STYLES
+   ========================================================================== */
+
+/* Header Navigation */
+.bbq-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1040;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background: rgba(23, 23, 23, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 155, 84, 0.16);
+  transition: background-color var(--duration-base) var(--ease-luxury),
+              box-shadow var(--duration-base) var(--ease-luxury),
+              border-color var(--duration-base) var(--ease-luxury);
+}
+
+.bbq-header.is-scrolled {
+  background: rgba(23, 23, 23, 0.97);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border-bottom-color: rgba(201, 155, 84, 0.32);
+}
+
+.bbq-nav-link {
+  position: relative;
+  color: var(--bbq-cream);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.45rem 0.25rem;
+  margin: 0 0.7rem;
+}
+
+.bbq-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--bbq-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-base) var(--ease-luxury);
+}
+
+.bbq-nav-link:hover,
+.bbq-nav-link.active {
+  color: var(--bbq-gold-light);
+}
+
+.bbq-nav-link:hover::after,
+.bbq-nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header-cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(201, 155, 84, 0.32);
+  color: var(--bbq-cream);
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.header-cart-btn:hover {
+  background: rgba(201, 155, 84, 0.2);
+  color: var(--bbq-gold-light);
+}
+
+.header-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bbq-brick);
+  color: var(--bbq-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bbq-charcoal);
+}
+
+/* Home Hero */
+.home-hero {
+  position: relative;
+  min-height: 92vh;
+  padding: calc(var(--header-height) + 3.5rem) 0 4.5rem;
+  display: flex;
+  align-items: center;
+  background-color: var(--bbq-charcoal);
+  color: var(--bbq-cream);
+  overflow: hidden;
+}
+
+.home-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(95deg, rgba(18, 16, 14, 0.92) 0%, rgba(18, 16, 14, 0.76) 52%, rgba(18, 16, 14, 0.45) 100%),
+              linear-gradient(180deg, rgba(18, 16, 14, 0.45) 0%, rgba(18, 16, 14, 0.85) 100%);
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 3;
+}
+
+.home-hero__title {
+  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--bbq-white);
+  margin-bottom: 1.25rem;
+}
+
+.home-hero__lead {
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  color: rgba(242, 232, 216, 0.86);
+  max-width: 580px;
+  margin-bottom: 2rem;
+}
+
+.hero-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(23, 23, 23, 0.72);
+  border: 1px solid rgba(201, 155, 84, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+/* Category Pill Strip */
+.category-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .category-strip-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .category-strip-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.category-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bbq-white);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  transition: transform var(--duration-base) var(--ease-luxury),
+              border-color var(--duration-base) var(--ease-luxury),
+              box-shadow var(--duration-base) var(--ease-luxury);
+}
+
+.category-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--bbq-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.category-tile__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(157, 52, 39, 0.09);
+  color: var(--bbq-brick);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Story Frame */
+.story-image-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(201, 155, 84, 0.4);
+  box-shadow: var(--shadow-lg);
+}
+
+.story-image-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.story-stat-box {
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bbq-white);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+/* Menu Filter Pills */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--bbq-white);
+  color: var(--bbq-text-dark);
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.filter-pill:hover {
+  border-color: var(--bbq-gold-dark);
+  background: var(--bbq-cream);
+}
+
+.filter-pill.active {
+  background: var(--bbq-brick);
+  border-color: var(--bbq-brick);
+  color: var(--bbq-white);
+}
+
+/* Dish Detail Gallery */
+.detail-main-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(201, 155, 84, 0.32);
+  box-shadow: var(--shadow-md);
+}
+
+.detail-thumb-btn {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-luxury),
+              transform var(--duration-fast) var(--ease-luxury);
+}
+
+.detail-thumb-btn.active,
+.detail-thumb-btn:hover {
+  border-color: var(--bbq-brick);
+  transform: translateY(-2px);
+}
+
+.detail-thumb-btn img {
+  width: 86px;
+  height: 68px;
+  object-fit: cover;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(23, 23, 23, 0.18);
+  border-radius: var(--radius-pill);
+  background: var(--bbq-white);
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  width: 38px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bbq-charcoal);
+  cursor: pointer;
+}
+
+.qty-stepper button:hover {
+  background: var(--bbq-cream);
+}
+
+.qty-stepper input {
+  width: 48px;
+  text-align: center;
+  border: none;
+  font-weight: 700;
+  background: transparent;
+}
+
+/* Testimonial & Feature Cards */
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 155, 84, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  height: 100%;
+}
+
+/* Footer */
+.bbq-footer {
+  background-color: var(--bbq-charcoal);
+  color: var(--bbq-cream);
+  border-top: 2px solid rgba(201, 155, 84, 0.35);
+}
+
+.bbq-footer a:hover {
+  color: var(--bbq-gold-light);
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 155, 84, 0.35);
+  color: var(--bbq-gold-light);
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.footer-social-link:hover {
+  background: var(--bbq-gold);
+  color: var(--bbq-charcoal);
+  transform: translateY(-2px);
+}
+
+/* Back to Top */
+.back-to-top-btn {
+  position: fixed;
+  left: 1.35rem;
+  bottom: 1.5rem;
+  z-index: 1030;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 155, 84, 0.55);
+  background: rgba(23, 23, 23, 0.9);
+  color: var(--bbq-gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all var(--duration-base) var(--ease-luxury);
+  cursor: pointer;
+}
+
+.back-to-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background: var(--bbq-gold);
+  color: var(--bbq-charcoal);
+}
+
+/* ==========================================================================
+   PHASE 3 — RESERVATION, CART, CHECKOUT & ACCOUNT STYLES
+   ========================================================================== */
+.time-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 0.5rem;
+}
+
+.time-slot-pill {
+  border: 1.5px solid rgba(23, 23, 23, 0.14);
+  background: var(--bbq-white);
+  color: var(--bbq-text-dark);
+  border-radius: var(--radius-pill);
+  padding: 0.48rem 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.time-slot-pill:hover {
+  border-color: var(--bbq-gold-dark);
+  background: var(--bbq-cream);
+}
+
+.time-slot-pill.active {
+  background: var(--bbq-brick);
+  border-color: var(--bbq-brick);
+  color: var(--bbq-white);
+}
+
+.zone-option-card {
+  display: block;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(23, 23, 23, 0.12);
+  background: var(--bbq-white);
+  cursor: pointer;
+  height: 100%;
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.zone-option-card:hover {
+  border-color: var(--bbq-gold);
+  transform: translateY(-2px);
+}
+
+.zone-option-card.is-selected {
+  border-color: var(--bbq-brick);
+  background: rgba(157, 52, 39, 0.05);
+  box-shadow: 0 6px 20px rgba(157, 52, 39, 0.12);
+}
+
+/* Cart & Checkout */
+.cart-item-row {
+  background: var(--bbq-white);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  transition: box-shadow var(--duration-fast) var(--ease-luxury);
+}
+
+.cart-item-row:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item-thumb {
+  width: 92px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.summary-card-sticky {
+  position: sticky;
+  top: calc(var(--header-height) + 1.25rem);
+  background: var(--bbq-white);
+  border: 1px solid rgba(201, 155, 84, 0.35);
+  border-radius: var(--radius-xl);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Auth & Account */
+.auth-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bbq-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(201, 155, 84, 0.32);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.account-nav-card {
+  background: var(--bbq-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.account-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.06);
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+
+.account-nav-link:hover {
+  background: var(--bbq-cream-soft);
+  color: var(--bbq-brick);
+}
+
+.account-nav-link.active {
+  background: var(--bbq-brick);
+  color: var(--bbq-white);
+}
+
+
+/* Phase 3: Choice Cards, Time Pills, Auth & Account Portal */
+.bbq-choice-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.bbq-choice-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bbq-choice-card__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bbq-white);
+  border: 1.5px solid rgba(23, 23, 23, 0.14);
+  transition: all var(--duration-fast) var(--ease-luxury);
+  height: 100%;
+}
+
+.bbq-choice-card input[type="radio"]:checked + .bbq-choice-card__inner {
+  border-color: var(--bbq-brick);
+  background: rgba(157, 52, 39, 0.04);
+  box-shadow: 0 6px 20px rgba(157, 52, 39, 0.12);
+}
+
+.time-pill-btn,
+.time-slot-pill {
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(23, 23, 23, 0.16);
+  background: var(--bbq-white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--bbq-charcoal);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.time-slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.time-pill-btn:hover,
+.time-slot-pill:hover {
+  border-color: var(--bbq-gold-dark);
+  background: var(--bbq-cream);
+}
+
+.time-pill-btn.active,
+.time-slot-pill.active {
+  background: var(--bbq-brick);
+  border-color: var(--bbq-brick);
+  color: var(--bbq-white);
+}
+
+.zone-option-card {
+  display: block;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bbq-white);
+  border: 1.5px solid rgba(23, 23, 23, 0.14);
+  cursor: pointer;
+  height: 100%;
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.zone-option-card.active {
+  border-color: var(--bbq-brick);
+  background: rgba(157, 52, 39, 0.04);
+  box-shadow: 0 6px 20px rgba(157, 52, 39, 0.12);
+}
+
+.cart-item-row {
+  padding: 1.15rem 1.25rem;
+  background: var(--bbq-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item-thumb {
+  width: 88px;
+  height: 70px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.summary-card-sticky {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+  padding: 1.5rem;
+  background: var(--bbq-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(201, 155, 84, 0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-card {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--bbq-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(201, 155, 84, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.account-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--bbq-text-dark);
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.account-nav-link:hover {
+  background: var(--bbq-cream);
+  color: var(--bbq-brick);
+}
+
+.account-nav-link.active {
+  background: var(--bbq-brick);
+  color: var(--bbq-white);
+}
+
+.summary-sticky {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+
+/* Header Dropdown Override */
+.bbq-header .dropdown-item:hover,
+.bbq-header .dropdown-item:focus {
+  background-color: rgba(201, 155, 84, 0.16);
+  color: var(--bbq-gold-light) !important;
+}
+
+/* Phase 3 — Reservation, Cart, Checkout & Account */
+.time-slot-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(23, 23, 23, 0.14);
+  background: var(--bbq-white);
+  color: var(--bbq-text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.time-slot-btn:hover {
+  border-color: var(--bbq-gold-dark);
+  background: var(--bbq-cream);
+}
+
+.time-slot-btn.active {
+  background: var(--bbq-brick);
+  border-color: var(--bbq-brick);
+  color: var(--bbq-white);
+}
+
+.zone-option-card,
+.choice-card {
+  display: block;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(23, 23, 23, 0.14);
+  background: var(--bbq-white);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.zone-option-card:hover,
+.choice-card:hover {
+  border-color: var(--bbq-gold-dark);
+}
+
+.zone-option-card.is-selected,
+.choice-card.is-selected {
+  border-color: var(--bbq-brick);
+  background: rgba(157, 52, 39, 0.05);
+  box-shadow: 0 4px 14px rgba(157, 52, 39, 0.12);
+}
+
+.cart-item-img {
+  width: 84px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.account-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  color: var(--bbq-text-dark);
+  transition: all var(--duration-fast) var(--ease-luxury);
+}
+
+.account-sidebar-link:hover {
+  background: var(--bbq-cream);
+  color: var(--bbq-brick);
+}
+
+.account-sidebar-link.active {
+  background: var(--bbq-charcoal);
+  color: var(--bbq-gold-light);
+}
+
+.auth-card {
+  background: var(--bbq-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(201, 155, 84, 0.35);
+  box-shadow: var(--shadow-lg);
+}

@@ -1,0 +1,9 @@
+﻿1. Mo solution, giu User Secrets SQL va Gemini cu.
+2. Database da co: chay Database/bbq_update_images.sql (chi cap nhat anh mau dang trung, khong xoa du lieu). Cai moi: dung bbq_full_updated.sql.
+3. VietQR mac dinh TAT de tranh chuyen vao tai khoan mau. Trong Manage User Secrets, them muc VietQR (giu cac muc cu):
+"VietQR": { "Enabled": true, "BankId": "MA_BIN_6_SO", "AccountNumber": "SO_TAI_KHOAN_THAT", "AccountHolder": "TEN_CHU_TAI_KHOAN" }
+Thay cac gia tri bang thong tin da xac minh cua ban. Khoi dong lai.
+4. Them mon vao gio, chon chuyen khoan VietQR, dat hang. QR dong chua tong tien va ma don. QR dung dich vu img.vietqr.io, can Internet; dich vu nhan thong tin tai khoan, so tien va ma don.
+5. Sau khi tien da vao tai khoan, Admin > Orders > chi tiet don > PaymentStatus = Paid, luu. Khach tai lai trang de xem trang thai. Khong co webhook, khong tu xac nhan giao dich.
+6. Anh do nguoi dung cung cap; mot so la anh minh hoa tong hop, co logo/chu cua ben khac. Khong xoa watermark. Nen thay anh dung mon va co quyen su dung truoc khi cong khai.
+7. Chua build/test .NET, SQL Server hoac giao dich that trong moi truong nay.

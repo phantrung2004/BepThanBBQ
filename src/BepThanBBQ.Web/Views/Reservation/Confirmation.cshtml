@@ -1,0 +1,78 @@
+@model BepThanBBQ.Web.Models.Entities.Reservation
+@using BepThanBBQ.Web.Helpers
+@{
+    ViewData["Title"] = $"Xác nhận đặt bàn {Model.ReservationCode} — BẾP THAN BBQ";
+    var (statusLabel, badgeClass) = DisplayFormatHelper.ReservationStatusInfo(Model.Status);
+}
+
+<section class="page-hero">
+    <div class="container page-hero__inner text-center">
+        <div class="section-eyebrow">PHIẾU ĐẶT BÀN ĐIỆN TỬ</div>
+        <h1 class="display-5 font-display text-white mb-2">Đặt Bàn Thành Công!</h1>
+        <p class="text-cream-muted mb-0">Mã đặt bàn của bạn là <strong class="text-gold fs-5">@Model.ReservationCode</strong></p>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="mx-auto p-4 p-md-5 rounded-4 bg-white border shadow-sm" style="max-width:720px;" data-reveal="scale">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom">
+                <div>
+                    <div class="small text-warm-muted">Mã đặt chỗ</div>
+                    <div class="fs-4 font-display fw-bold text-brick">@Model.ReservationCode</div>
+                </div>
+                <span class="badge @badgeClass rounded-pill px-3 py-2">@statusLabel</span>
+            </div>
+
+            <div class="row g-3 small mb-4">
+                <div class="col-sm-6">
+                    <div class="text-warm-muted">Khách hàng</div>
+                    <div class="fw-semibold fs-6">@Model.CustomerName</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-warm-muted">Số điện thoại</div>
+                    <div class="fw-semibold fs-6">@Model.PhoneNumber</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-warm-muted">Ngày &amp; Giờ đến</div>
+                    <div class="fw-semibold fs-6">@Model.ReservationDate.ToString("dd/MM/yyyy") lúc @Model.ReservationTime.ToString("HH:mm")</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-warm-muted">Số lượng khách</div>
+                    <div class="fw-semibold fs-6">@Model.GuestCount người</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-warm-muted">Khu vực ưu tiên</div>
+                    <div class="fw-semibold">@DisplayFormatHelper.TableZoneName(Model.PreferredZone)</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-warm-muted">Bàn dự kiến</div>
+                    <div class="fw-semibold">@(Model.DiningTable is not null ? $"{Model.DiningTable.TableName} ({Model.DiningTable.TableCode})" : "Nhà hàng sẽ sắp xếp bàn phù hợp")</div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.SpecialRequests))
+                {
+                    <div class="col-12">
+                        <div class="text-warm-muted">Ghi chú đặc biệt</div>
+                        <div class="p-3 rounded-3 bg-cream-soft mt-1">@Model.SpecialRequests</div>
+                    </div>
+                }
+            </div>
+
+            <div class="p-3 rounded-3 bg-cream small text-warm-muted mb-4">
+                Địa chỉ nhà hàng: <strong class="text-dark">@ViewBag.Address</strong> · Hotline hỗ trợ: <strong class="text-brick">@ViewBag.Hotline</strong>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a asp-controller="Menu" asp-action="Index" class="btn-bbq-primary">Xem trước thực đơn</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Account" asp-action="Reservations" class="btn-bbq-outline-dark">Xem lịch đặt bàn của tôi</a>
+                }
+                else
+                {
+                    <a asp-controller="Home" asp-action="Index" class="btn-bbq-outline-dark">Về trang chủ</a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

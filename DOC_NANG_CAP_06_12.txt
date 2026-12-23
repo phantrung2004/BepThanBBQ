@@ -1,0 +1,17 @@
+BẾP THAN BBQ – BẢN GIAO DIỆN TỐI GIẢN
+
+Cài đặt: giải nén vào thư mục riêng, mở BepThanBBQ.slnx bằng Visual Studio.
+Giữ cấu hình ConnectionStrings và Gemini trong User Secrets. Không cần chạy lại SQL nếu đã có database với bảng DishReviews. Hai script SQL cũ trong Database vẫn được giữ nguyên; chỉ chạy script phù hợp khi cần cài mới hoặc cập nhật từ bản gốc. Không có thay đổi schema lần này.
+
+Các phần đã chỉnh:
+- CSS simple.css được nạp sau CSS cũ: giảm bo góc, bỏ bóng, animation, đổi font Arial, rút ngắn banner; giữ bố cục và giao diện Admin cũ.
+- /Admin/Tables: thêm, sửa, ngừng sử dụng bàn; không xóa vật lý để giữ lịch sử. Kiểm tra mã trùng, sức chứa, lịch đang hoạt động.
+- Bảo vệ các controller Admin bằng role Admin/Staff; Staff và Settings chỉ Admin.
+- Đặt bàn yêu cầu bàn đủ chỗ, kiểm tra trùng khung giờ +/- 120 phút khi gán bàn; transaction Serializable cho tạo và gán lịch.
+- Đơn hàng kiểm tra chuyển trạng thái; không tự đánh dấu Paid khi Completed. Nhân viên đối soát thủ công rồi cập nhật Paid. Hoàn lượt voucher khi hủy, transaction Serializable khi đặt/hủy.
+- Doanh thu chỉ tính đơn Completed và Paid, theo ngày tạo đơn như bản cũ.
+- Giữ nguyên chatbot và review, không thêm quên mật khẩu.
+
+Chưa hoàn thành: thay ảnh trùng (chưa có bộ ảnh mới), cổng thanh toán thật/QR tự động (chưa có cấu hình tài khoản/merchant). Chuyển khoản hiện tại vẫn là đối soát thủ công; không chuyển tiền vào thông tin mẫu. Chưa kiểm thử tích hợp Gemini, SQL Server hoặc build .NET vì môi trường không có SDK và SQL Server. Cần kiểm thử thực tế trước khi nộp. Transaction Serializable có thể gặp deadlock khi nhiều giao dịch đồng thời; chưa bổ sung retry. Không đánh giá đây là bản đã sẵn sàng triển khai thực tế.
+
+Kiểm thử đề xuất: đăng nhập Admin; thử tài khoản khách vào /Admin; thêm bàn; thử đặt hai lịch trùng; kiểm tra trạng thái thanh toán không tự đổi; thử hủy đơn có voucher; thử review và chatbot.

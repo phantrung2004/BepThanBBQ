@@ -1,0 +1,39 @@
+@model BepThanBBQ.Web.Models.ViewModels.Account.LoginViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập quản trị - BẾP THAN BBQ</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <main class="container py-5" style="max-width: 440px;">
+        <div class="border rounded bg-white p-4">
+            <h1 class="h4 mb-2">BẾP THAN BBQ</h1>
+            <p class="text-secondary mb-4">Đăng nhập hệ thống quản trị</p>
+            <form asp-area="Admin" asp-controller="Auth" asp-action="Login" method="post">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+                <button type="submit" class="btn btn-dark w-100">Đăng nhập</button>
+            </form>
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="d-inline-block mt-3 text-secondary">Về trang khách hàng</a>
+        </div>
+    </main>
+</body>
+</html>

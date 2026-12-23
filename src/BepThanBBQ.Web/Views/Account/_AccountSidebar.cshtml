@@ -1,0 +1,32 @@
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    bool IsAct(string name) => string.Equals(currentAction, name, StringComparison.OrdinalIgnoreCase);
+}
+
+<aside class="p-3 bg-white rounded-4 border shadow-sm">
+    <div class="px-3 py-2 border-bottom mb-2">
+        <div class="small text-warm-muted">Tài khoản thành viên</div>
+        <div class="fw-semibold text-truncate">@User.Identity?.Name</div>
+    </div>
+
+    <nav class="d-grid gap-1" aria-label="Menu tài khoản">
+        <a asp-controller="Account" asp-action="Profile" class="account-nav-link @(IsAct("Profile") ? "active" : "")">
+            <span>Hồ sơ cá nhân</span>
+            <span>&rsaquo;</span>
+        </a>
+        <a asp-controller="Account" asp-action="Orders" class="account-nav-link @(IsAct("Orders") || IsAct("OrderDetail") ? "active" : "")">
+            <span>Lịch sử đơn hàng</span>
+            <span>&rsaquo;</span>
+        </a>
+        <a asp-controller="Account" asp-action="Reservations" class="account-nav-link @(IsAct("Reservations") ? "active" : "")">
+            <span>Lịch sử đặt bàn</span>
+            <span>&rsaquo;</span>
+        </a>
+    </nav>
+
+    <hr class="my-3" />
+
+    <form asp-controller="Account" asp-action="Logout" method="post" class="d-grid">
+        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Đăng xuất</button>
+    </form>
+</aside>

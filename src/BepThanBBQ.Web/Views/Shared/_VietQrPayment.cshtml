@@ -1,0 +1,32 @@
+@model BepThanBBQ.Web.Models.Entities.Order
+@using BepThanBBQ.Web.Helpers
+@using BepThanBBQ.Web.Models.Enums
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@if (Model.PaymentMethod == PaymentMethod.BankTransfer && Model.PaymentStatus == PaymentStatus.Unpaid && Model.Status != OrderStatus.Cancelled)
+{
+    var qrUrl = VietQrHelper.BuildUrl(Configuration, Model);
+    <div class="border rounded p-3 mb-4 bg-white">
+        <h2 class="h5">Thanh toán bằng VietQR</h2>
+        @if (qrUrl != null)
+        {
+            <img src="@qrUrl" alt="Mã VietQR thanh toán đơn hàng" referrerpolicy="no-referrer" class="img-fluid d-block mb-3" style="max-width:280px;width:100%;" />
+            <div>Ngân hàng (BIN): <strong>@Model.QrBankId</strong></div>
+            <div>Số tài khoản: <strong>@Model.QrAccountNumber</strong></div>
+            <div>Chủ tài khoản: <strong>@Model.QrAccountHolder</strong></div>
+            <div>Số tiền: <strong>@Model.TotalAmount.ToString("N0") đ</strong></div>
+            <div>Nội dung: <strong>@Model.OrderCode</strong></div>
+            <p class="small mt-2">Kiểm tra tên người nhận, số tiền và mã đơn trong ứng dụng ngân hàng trước khi chuyển. Nếu ảnh không tải được, dùng thông tin bên trên để chuyển khoản.</p>
+        }
+        else
+        {
+            <p>Đơn cũ hoặc chưa có thông tin QR cố định. Vui lòng liên hệ nhà hàng để đối soát; không chuyển lại tiền.</p>
+        }
+        <p class="mb-2 fw-semibold">Trạng thái: Chưa thanh toán / chờ đối soát.</p>
+        <p class="small">Hệ thống đối soát giao dịch qua SePay nếu đã bật; nhân viên có thể xác nhận thủ công khi cần. Chỉ quét mã không đồng nghĩa đã thanh toán.</p>
+        <a href="" class="btn btn-outline-secondary btn-sm">Cập nhật trạng thái</a>
+    </div>
+}
+else if (Model.PaymentMethod == PaymentMethod.BankTransfer)
+{
+    <p class="border rounded p-3">Trạng thái thanh toán: <strong class="@DisplayFormatHelper.PaymentStatusCss(Model.PaymentStatus)">@DisplayFormatHelper.PaymentStatusName(Model.PaymentStatus)</strong></p>
+}

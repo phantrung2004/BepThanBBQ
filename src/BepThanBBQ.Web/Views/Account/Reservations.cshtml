@@ -1,0 +1,91 @@
+@model BepThanBBQ.Web.Models.ViewModels.Account.ReservationHistoryViewModel
+@using BepThanBBQ.Web.Helpers
+@using BepThanBBQ.Web.Models.Enums
+@{
+    ViewData["Title"] = "Lịch sử đặt bàn — BẾP THAN BBQ";
+}
+
+<section class="page-hero" style="padding-bottom:2.5rem;">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb mb-0">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span class="text-gold">Lịch sử đặt bàn</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-3">
+                <partial name="_AccountSidebar" />
+            </div>
+
+            <div class="col-lg-9">
+                <div class="p-4 bg-white rounded-4 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h1 class="h4 font-display mb-0">Lịch Đặt Bàn Của Tôi (@Model.Reservations.Count)</h1>
+                        <a asp-controller="Reservation" asp-action="Index" class="btn-bbq-primary btn-bbq-sm">+ Đặt bàn mới</a>
+                    </div>
+
+                    @if (Model.Reservations.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Mã đặt bàn</th>
+                                        <th>Thời gian</th>
+                                        <th>Số khách</th>
+                                        <th>Khu vực / Bàn</th>
+                                        <th>Trạng thái</th>
+                                        <th class="text-end">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var r in Model.Reservations)
+                                    {
+                                        var st = DisplayFormatHelper.ReservationStatusInfo(r.Status);
+                                        <tr>
+                                            <td class="fw-bold text-brick">@r.ReservationCode</td>
+                                            <td>@r.ReservationTime.ToString("HH:mm") — @r.ReservationDate.ToString("dd/MM/yyyy")</td>
+                                            <td>@r.GuestCount người</td>
+                                            <td>
+                                                <div>@DisplayFormatHelper.TableZoneName(r.PreferredZone)</div>
+                                                @if (r.DiningTable is not null)
+                                                {
+                                                    <div class="text-warm-muted">Bàn: @r.DiningTable.TableName</div>
+                                                }
+                                            </td>
+                                            <td><span class="badge @st.BadgeClass">@st.Label</span></td>
+                                            <td class="text-end">
+                                                @if (r.Status == ReservationStatus.Pending)
+                                                {
+                                                    <form asp-action="CancelReservation" asp-route-id="@r.Id" method="post" onsubmit="return confirm('Hủy lịch đặt bàn này?');">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Hủy lịch</button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <a asp-controller="Reservation" asp-action="Confirmation" asp-route-code="@r.ReservationCode" class="btn btn-sm btn-outline-dark rounded-pill px-3">Xem phiếu</a>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 text-warm-muted">
+                            <p class="mb-3">Bạn chưa có lịch đặt bàn nào.</p>
+                            <a asp-controller="Reservation" asp-action="Index" class="btn-bbq-primary btn-bbq-sm">Đặt bàn ngay</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,10 @@
+<div id="bbq-toast-stack" class="bbq-toast-stack" aria-live="polite" aria-atomic="true">
+    @if (TempData["Success"] is string successMsg && !string.IsNullOrWhiteSpace(successMsg))
+    {
+        <div class="d-none" data-server-toast="@successMsg" data-toast-type="success"></div>
+    }
+    @if (TempData["Error"] is string errorMsg && !string.IsNullOrWhiteSpace(errorMsg))
+    {
+        <div class="d-none" data-server-toast="@errorMsg" data-toast-type="error"></div>
+    }
+</div>

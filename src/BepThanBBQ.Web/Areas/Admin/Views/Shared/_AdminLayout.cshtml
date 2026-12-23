@@ -1,0 +1,130 @@
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Dashboard";
+    bool IsCtrl(string name) => string.Equals(ctrl, name, StringComparison.OrdinalIgnoreCase);
+    var isAdmin = User.IsInRole(AppRoles.Admin);
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Quản trị BẾP THAN BBQ</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/brand/favicon.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <div id="admin-backdrop" class="admin-backdrop"></div>
+
+    <div class="admin-shell">
+        <aside id="admin-sidebar" class="admin-sidebar">
+            <div class="admin-sidebar__brand">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="d-flex align-items-center gap-2 text-decoration-none">
+                    <img src="~/images/brand/favicon.svg" alt="Bếp Than BBQ" width="32" height="32" />
+                    <div>
+                        <div class="font-display fw-bold text-gold lh-1" style="font-size:1rem;">BẾP THAN BBQ</div>
+                        <div class="text-cream-muted" style="font-size:0.68rem;">HỆ THỐNG QUẢN TRỊ</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="admin-sidebar__nav" aria-label="Menu quản trị">
+                <div class="admin-nav-group-label">Tổng quan</div>
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="admin-nav-item @(IsCtrl("Dashboard") ? "active" : "")">
+                    <span>&#128202;</span><span>Dashboard</span>
+                </a>
+                <a asp-area="Admin" asp-controller="Reports" asp-action="Index" class="admin-nav-item @(IsCtrl("Reports") ? "active" : "")">
+                    <span>&#128200;</span><span>Báo cáo doanh thu</span>
+                </a>
+
+                <div class="admin-nav-group-label">Vận hành nhà hàng</div>
+                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="admin-nav-item @(IsCtrl("Orders") ? "active" : "")">
+                    <span>&#129534;</span><span>Quản lý đơn hàng</span>
+                </a>
+                <a asp-area="Admin" asp-controller="Reservations" asp-action="Index" class="admin-nav-item @(IsCtrl("Reservations") ? "active" : "")">
+                    <span>&#128197;</span><span>Quản lý đặt bàn</span>
+                </a>
+
+                <a asp-area="Admin" asp-controller="Tables" asp-action="Index" class="admin-nav-item @(IsCtrl("Tables") ? "active" : "")"><span>▦</span><span>Quản lý bàn ăn</span></a>
+                <div class="admin-nav-group-label">Thực đơn &amp; Ưu đãi</div>
+                <a asp-area="Admin" asp-controller="Dishes" asp-action="Index" class="admin-nav-item @(IsCtrl("Dishes") ? "active" : "")">
+                    <span>&#127830;</span><span>Quản lý món ăn</span>
+                </a>
+                <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="admin-nav-item @(IsCtrl("Categories") ? "active" : "")">
+                    <span>&#128193;</span><span>Quản lý danh mục</span>
+                </a>
+                <a asp-area="Admin" asp-controller="Promotions" asp-action="Index" class="admin-nav-item @(IsCtrl("Promotions") ? "active" : "")">
+                    <span>&#127915;</span><span>Quản lý khuyến mãi</span>
+                </a>
+
+                <a asp-area="Admin" asp-controller="Reviews" asp-action="Index" class="admin-nav-item @(IsCtrl("Reviews") ? "active" : "")"><span>★</span><span>Quản lý đánh giá</span></a>
+                <div class="admin-nav-group-label">Người dùng &amp; Hệ thống</div>
+                <a asp-area="Admin" asp-controller="Customers" asp-action="Index" class="admin-nav-item @(IsCtrl("Customers") ? "active" : "")">
+                    <span>&#128101;</span><span>Quản lý khách hàng</span>
+                </a>
+
+                @if (isAdmin)
+                {
+                    <a asp-area="Admin" asp-controller="Staff" asp-action="Index" class="admin-nav-item @(IsCtrl("Staff") ? "active" : "")">
+                        <span>&#128188;</span><span>Quản lý nhân viên</span>
+                    </a>
+                    <a asp-area="Admin" asp-controller="Settings" asp-action="Index" class="admin-nav-item @(IsCtrl("Settings") ? "active" : "")">
+                        <span>&#9881;&#65039;</span><span>Cài đặt hệ thống</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="p-3 border-top border-secondary border-opacity-25">
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-warning btn-sm w-100 rounded-pill">
+                    &larr; Xem trang khách hàng
+                </a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button id="admin-sidebar-toggle" type="button" class="btn btn-sm btn-outline-dark d-lg-none" aria-label="Mở menu">
+                        &#9776;
+                    </button>
+                    <h1 class="h5 font-display mb-0">@ViewData["Title"]</h1>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge @(isAdmin ? "bg-danger" : "bg-dark") rounded-pill px-3 py-2 d-none d-sm-inline-block">
+                        @(isAdmin ? "Admin" : "Nhân viên") · @User.Identity?.Name
+                    </span>
+                    <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post" class="m-0">
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Đăng xuất</button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                @if (TempData["Success"] is string okMsg && !string.IsNullOrWhiteSpace(okMsg))
+                {
+                    <div class="alert alert-success alert-dismissible fade show js-auto-dismiss" role="alert">
+                        @okMsg
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+                    </div>
+                }
+                @if (TempData["Error"] is string errMsg && !string.IsNullOrWhiteSpace(errMsg))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show js-auto-dismiss" role="alert">
+                        @errMsg
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/chartjs/chart.umd.min.js" asp-append-version="true"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

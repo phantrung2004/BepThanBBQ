@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BepThanBBQ.Web/BepThanBBQ.Web.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,17 @@
+BẾP THAN BBQ - TÁCH PHIÊN ĐĂNG NHẬP
+1. Mở BepThanBBQ.slnx, giữ User Secrets cũ. Không cần chạy lại SQL.
+2. Build bằng Ctrl+Shift+B, chạy F5.
+3. Khách hàng: https://localhost:7134/Account/Login
+4. Admin: https://localhost:7134/Admin/Auth/Login (hoặc /Admin).
+   Nếu cổng khác, dùng đúng cổng Visual Studio mở.
+5. Đăng nhập hai tài khoản khác nhau ở hai tab cùng trình duyệt.
+6. Đăng xuất khách hàng, tải lại tab Admin: Admin phải còn đăng nhập.
+7. Đăng nhập lại khách hàng, đăng xuất Admin, tải lại tab khách hàng: khách hàng phải còn đăng nhập.
+8. Khi chưa đăng nhập Admin, truy cập /Admin/Orders phải chuyển đến trang đăng nhập Admin, kể cả khi đang đăng nhập khách hàng.
+9. Tài khoản Customer không được đăng nhập Admin; Staff không được truy cập Staff/Settings.
+10. Kiểm tra lại đặt món, xác nhận thanh toán, đổi mật khẩu khách hàng.
+Cookie Admin: BepThanBBQ.Admin.Auth; cookie khách hàng: BepThanBBQ.Auth.
+Admin/Staff dùng cùng database Identity nhưng phiên riêng. Trang Admin có login và logout riêng.
+Phiên Admin tối đa 12 giờ theo cơ chế sliding expiration. Kiểm tra tài khoản, security stamp và vai trò trên mỗi request Admin.
+Tài khoản bật xác thực hai bước chưa được hỗ trợ ở trang đăng nhập Admin mới; không bỏ qua yêu cầu 2FA.
+Chưa chạy kiểm thử .NET/SQL Server trong môi trường tạo ZIP.

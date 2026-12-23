@@ -1,0 +1,85 @@
+@model BepThanBBQ.Web.Models.ViewModels.Admin.ReservationListAdminVm
+@{
+    ViewData["Title"] = "Quản Lý Đặt Bàn";
+}
+
+<div class="admin-card p-3 mb-4">
+    <form method="get" asp-action="Index" class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Mã / Tên / SĐT</label>
+            <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="BTB-..." />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Ngày dùng bữa</label>
+            <input type="date" name="date" value="@(Model.Date?.ToString("yyyy-MM-dd"))" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Khu vực</label>
+            <select name="zone" class="form-select form-select-sm">
+                <option value="">Tất cả khu</option>
+                @foreach (TableZone z in Enum.GetValues(typeof(TableZone)))
+                {
+                    <option value="@z" selected="@(Model.Zone == z)">@DisplayFormatHelper.TableZoneName(z)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Trạng thái</label>
+            <select name="status" class="form-select form-select-sm">
+                <option value="">Tất cả</option>
+                @foreach (ReservationStatus s in Enum.GetValues(typeof(ReservationStatus)))
+                {
+                    <option value="@s" selected="@(Model.Status == s)">@DisplayFormatHelper.ReservationStatusInfo(s).Label</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-dark btn-sm flex-grow-1">Lọc</button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Xóa</a>
+        </div>
+    </form>
+</div>
+
+<div class="admin-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã đặt bàn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày &amp; Giờ</th>
+                    <th class="text-center">Số khách</th>
+                    <th>Khu vực / Bàn gán</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Reservations)
+                {
+                    var st = DisplayFormatHelper.ReservationStatusInfo(r.Status);
+                    <tr>
+                        <td class="fw-bold text-brick">@r.ReservationCode</td>
+                        <td>
+                            <div class="fw-semibold">@r.CustomerName</div>
+                            <div class="text-warm-muted">@r.PhoneNumber</div>
+                        </td>
+                        <td>@r.ReservationTime.ToString("HH:mm") — @r.ReservationDate.ToString("dd/MM/yyyy")</td>
+                        <td class="text-center fw-semibold">@r.GuestCount</td>
+                        <td>
+                            <div>@DisplayFormatHelper.TableZoneName(r.PreferredZone)</div>
+                            @if (r.DiningTable is not null)
+                            {
+                                <span class="badge bg-light text-dark border">@r.DiningTable.TableName (@r.DiningTable.TableCode)</span>
+                            }
+                        </td>
+                        <td><span class="badge @st.BadgeClass">@st.Label</span></td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3">Xử lý / Gán bàn</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

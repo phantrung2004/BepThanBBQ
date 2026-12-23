@@ -1,0 +1,136 @@
+@model BepThanBBQ.Web.Models.ViewModels.Menu.MenuIndexViewModel
+@{
+    ViewData["Title"] = string.IsNullOrWhiteSpace(Model.ActiveCategoryName)
+        ? "Thực đơn nướng than hoa — BẾP THAN BBQ"
+        : $"{Model.ActiveCategoryName} — Thực đơn BẾP THAN BBQ";
+}
+
+<section class="page-hero">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span class="text-gold">Thực đơn</span>
+        </div>
+        <h1 class="display-5 font-display text-white mb-2">
+            @(string.IsNullOrWhiteSpace(Model.ActiveCategoryName) ? "Thực Đơn Nướng Than Hoa" : Model.ActiveCategoryName)
+        </h1>
+        <p class="text-cream-muted mb-0" style="max-width:650px;">
+            Khám phá những phần thịt nướng hảo hạng, hải sản tươi sống và combo tiệc nướng đậm đà hương vị Việt.
+        </p>
+    </div>
+</section>
+
+<section class="section-pad-sm bg-cream-soft">
+    <div class="container">
+        <!-- Category Pills -->
+        <div class="d-flex flex-wrap gap-2 mb-4" data-reveal="up">
+            <a asp-controller="Menu"
+               asp-action="Index"
+               asp-route-search="@Model.Search"
+               asp-route-tag="@Model.Tag"
+               asp-route-priceRange="@Model.PriceRange"
+               asp-route-sort="@Model.Sort"
+               class="filter-pill @(string.IsNullOrWhiteSpace(Model.ActiveCategorySlug) ? "active" : "")">
+                Tất cả món
+            </a>
+            @foreach (var cat in Model.Categories)
+            {
+                var isActive = string.Equals(Model.ActiveCategorySlug, cat.Slug, StringComparison.OrdinalIgnoreCase);
+                <a asp-controller="Menu"
+                   asp-action="Index"
+                   asp-route-category="@cat.Slug"
+                   asp-route-search="@Model.Search"
+                   asp-route-tag="@Model.Tag"
+                   asp-route-priceRange="@Model.PriceRange"
+                   asp-route-sort="@Model.Sort"
+                   class="filter-pill @(isActive ? "active" : "")">
+                    @cat.Name
+                </a>
+            }
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <form id="menu-filter-form" method="get" asp-controller="Menu" asp-action="Index" class="p-3 p-md-4 bg-white rounded-4 border shadow-sm mb-4" data-reveal="up">
+            @if (!string.IsNullOrWhiteSpace(Model.ActiveCategorySlug))
+            {
+                <input type="hidden" name="category" value="@Model.ActiveCategorySlug" />
+            }
+
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                    <label for="menu-search" class="form-label small fw-semibold text-warm-muted">Tìm kiếm món ăn</label>
+                    <input id="menu-search" type="text" name="search" value="@Model.Search" class="form-control rounded-pill" placeholder="VD: ba chỉ bò, sườn, tôm sú..." />
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <label for="menu-tag" class="form-label small fw-semibold text-warm-muted">Nhãn nổi bật</label>
+                    <select id="menu-tag" name="tag" class="form-select rounded-pill js-auto-submit">
+                        <option value="">Tất cả</option>
+                        <option value="bestseller" selected="@(Model.Tag == "bestseller")">Bán chạy</option>
+                        <option value="featured" selected="@(Model.Tag == "featured")">Đặc sắc</option>
+                        <option value="new" selected="@(Model.Tag == "new")">Món mới</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <label for="menu-price" class="form-label small fw-semibold text-warm-muted">Khoảng giá</label>
+                    <select id="menu-price" name="priceRange" class="form-select rounded-pill js-auto-submit">
+                        <option value="">Mọi mức giá</option>
+                        <option value="under150" selected="@(Model.PriceRange == "under150")">Dưới 150.000đ</option>
+                        <option value="150to300" selected="@(Model.PriceRange == "150to300")">150.000đ - 300.000đ</option>
+                        <option value="over300" selected="@(Model.PriceRange == "over300")">Trên 300.000đ</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <label for="menu-sort" class="form-label small fw-semibold text-warm-muted">Sắp xếp</label>
+                    <select id="menu-sort" name="sort" class="form-select rounded-pill js-auto-submit">
+                        <option value="">Phổ biến nhất</option>
+                        <option value="price_asc" selected="@(Model.Sort == "price_asc")">Giá tăng dần</option>
+                        <option value="price_desc" selected="@(Model.Sort == "price_desc")">Giá giảm dần</option>
+                        <option value="newest" selected="@(Model.Sort == "newest")">Mới nhất</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn-bbq-primary btn-bbq-sm flex-grow-1">Lọc</button>
+                    <a asp-controller="Menu" asp-action="Index" class="btn btn-outline-secondary btn-sm rounded-pill d-inline-flex align-items-center justify-content-center px-3" title="Xóa bộ lọc">Đặt lại</a>
+                </div>
+            </div>
+        </form>
+
+        <div class="d-flex justify-content-between align-items-center mb-3 small text-warm-muted">
+            <span>Tìm thấy <strong>@Model.TotalItems</strong> món ăn phù hợp</span>
+            @if (Model.TotalPages > 1)
+            {
+                <span>Trang @Model.CurrentPage / @Model.TotalPages</span>
+            }
+        </div>
+
+        @if (Model.Dishes.Any())
+        {
+            <div class="row g-4">
+                @{ var idx = 0; }
+                @foreach (var dish in Model.Dishes)
+                {
+                    idx++;
+                    var delay = ((idx - 1) % 3) + 1;
+                    <div class="col-12 col-sm-6 col-lg-4" data-reveal="up" data-reveal-delay="@delay">
+                        <partial name="_DishCard" model="dish" />
+                    </div>
+                }
+            </div>
+
+            <partial name="_Pagination" model="Model" />
+        }
+        else
+        {
+            <div class="text-center py-5 bg-white rounded-4 border" data-reveal="scale">
+                <h3 class="h4 font-display mb-2">Chưa tìm thấy món phù hợp</h3>
+                <p class="text-warm-muted mb-4">Vui lòng thử từ khóa khác hoặc đặt lại bộ lọc để xem toàn bộ thực đơn.</p>
+                <a asp-controller="Menu" asp-action="Index" class="btn-bbq-primary">Xem tất cả thực đơn</a>
+            </div>
+        }
+    </div>
+</section>

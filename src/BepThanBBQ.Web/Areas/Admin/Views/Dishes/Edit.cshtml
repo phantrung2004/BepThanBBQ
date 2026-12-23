@@ -1,0 +1,85 @@
+@model BepThanBBQ.Web.Models.ViewModels.Admin.DishFormVm
+@{
+    ViewData["Title"] = $"Sửa Món: {Model.Name}";
+}
+
+<div class="admin-card p-4">
+    <form method="post" asp-action="Edit" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ImageUrl" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+        <div class="row g-3">
+            <div class="col-md-8">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label small fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="CategoryId" class="form-label small fw-semibold"></label>
+                        <select asp-for="CategoryId" class="form-select" asp-items="@(new SelectList(Model.Categories, "Id", "Name"))"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Price" class="form-label small fw-semibold"></label>
+                        <input asp-for="Price" type="number" class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="OriginalPrice" class="form-label small fw-semibold"></label>
+                        <input asp-for="OriginalPrice" type="number" class="form-control" />
+                        <span asp-validation-for="OriginalPrice" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="ServingSize" class="form-label small fw-semibold"></label>
+                        <input asp-for="ServingSize" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SpiceLevel" class="form-label small fw-semibold"></label>
+                        <select asp-for="SpiceLevel" class="form-select">
+                            <option value="0">0 - Không cay</option>
+                            <option value="1">1 - Cay nhẹ</option>
+                            <option value="2">2 - Cay vừa</option>
+                            <option value="3">3 - Cay nồng</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="DisplayOrder" class="form-label small fw-semibold"></label>
+                        <input asp-for="DisplayOrder" type="number" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="ShortDescription" class="form-label small fw-semibold"></label>
+                        <input asp-for="ShortDescription" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label small fw-semibold"></label>
+                        <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+                    </div>
+                    <div class="col-12 d-flex flex-wrap gap-4 pt-2">
+                        <div class="form-check"><input asp-for="IsAvailable" class="form-check-input" /><label asp-for="IsAvailable" class="form-check-label small"></label></div>
+                        <div class="form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label small"></label></div>
+                        <div class="form-check"><input asp-for="IsBestSeller" class="form-check-input" /><label asp-for="IsBestSeller" class="form-check-label small"></label></div>
+                        <div class="form-check"><input asp-for="IsFeatured" class="form-check-input" /><label asp-for="IsFeatured" class="form-check-label small"></label></div>
+                        <div class="form-check"><input asp-for="IsNew" class="form-check-input" /><label asp-for="IsNew" class="form-check-label small"></label></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="ImageFile" class="form-label small fw-semibold"></label>
+                <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-3" data-preview-target="#dish-preview-img" />
+                <span asp-validation-for="ImageFile" class="text-danger small d-block mb-2"></span>
+                <img id="dish-preview-img"
+                     src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/dishes/dish-combo.jpg" : Model.ImageUrl)"
+                     alt="@Model.Name"
+                     class="admin-preview-img" />
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-danger rounded-pill px-4">Cập nhật món</button>
+            <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">Quay lại</a>
+        </div>
+    </form>
+</div>

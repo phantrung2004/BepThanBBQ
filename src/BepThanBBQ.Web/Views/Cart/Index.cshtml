@@ -1,0 +1,182 @@
+@model BepThanBBQ.Web.Models.ViewModels.Cart.CartIndexViewModel
+@using BepThanBBQ.Web.Models.Enums
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn — BẾP THAN BBQ";
+    var progressPct = Model.FreeShippingThreshold > 0
+        ? Math.Min(100, (int)Math.Round(Model.SubTotal / Model.FreeShippingThreshold * 100m))
+        : 100;
+}
+
+<section class="page-hero">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span class="text-gold">Giỏ hàng</span>
+        </div>
+        <h1 class="display-5 font-display text-white mb-2">Giỏ Hàng Của Bạn</h1>
+        <p class="text-cream-muted mb-0">Kiểm tra lại các món nướng đã chọn và áp dụng mã ưu đãi trước khi thanh toán.</p>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        @if (!Model.Items.Any())
+        {
+            <div class="text-center py-5 px-4 bg-white rounded-4 border shadow-sm mx-auto" style="max-width:600px;" data-reveal="scale">
+                <div class="fs-1 mb-3">&#128293;</div>
+                <h2 class="h3 font-display mb-2">Giỏ hàng đang trống</h2>
+                <p class="text-warm-muted mb-4">Hãy khám phá thực đơn thịt nướng than hoa, hải sản và combo tiệc nướng hấp dẫn ngay hôm nay.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a asp-controller="Menu" asp-action="Index" class="btn-bbq-primary">Khám phá thực đơn</a>
+                    <a asp-controller="Reservation" asp-action="Index" class="btn-bbq-outline-dark">Đặt bàn tại quán</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4 align-items-start">
+                <!-- Cart Items List -->
+                <div class="col-lg-8 d-grid gap-3">
+                    <div class="p-3 bg-white rounded-4 border">
+                        <div id="cart-freeship-text" class="small mb-2">
+                            @if (Model.RemainingForFreeShip <= 0)
+                            {
+                                <strong class="text-success">Đơn hàng của bạn đã được Miễn phí giao hàng!</strong>
+                            }
+                            else
+                            {
+                                <span>Mua thêm <strong>@Model.RemainingForFreeShip.ToString("N0")đ</strong> để được <strong>Miễn phí giao hàng</strong></span>
+                            }
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div id="cart-freeship-bar" class="progress-bar bg-warning" role="progressbar" style="width: @progressPct%;"></div>
+                        </div>
+                    </div>
+
+                    @foreach (var item in Model.Items)
+                    {
+                        var lineTotal = item.Dish.Price * item.Quantity;
+                        <div class="cart-item-row js-cart-row" data-item-id="@item.Id">
+                            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <a asp-controller="Menu" asp-action="Details" asp-route-slug="@item.Dish.Slug">
+                                        <img src="@(string.IsNullOrWhiteSpace(item.Dish.ImageUrl) ? "/images/dishes/dish-combo.jpg" : item.Dish.ImageUrl)"
+                                             alt="@item.Dish.Name"
+                                             class="cart-item-thumb"
+                                             onerror="this.onerror=null;this.src='/images/dishes/dish-combo.jpg';" />
+                                    </a>
+                                    <div>
+                                        <div class="small text-gold fw-semibold">@item.Dish.Category?.Name</div>
+                                        <h3 class="h6 font-display mb-1">
+                                            <a asp-controller="Menu" asp-action="Details" asp-route-slug="@item.Dish.Slug">@item.Dish.Name</a>
+                                        </h3>
+                                        <div class="small text-warm-muted">Đơn giá: <strong>@item.Dish.Price.ToString("N0")đ</strong></div>
+                                        @if (!string.IsNullOrWhiteSpace(item.Note))
+                                        {
+                                            <div class="small text-warm-muted fst-italic">Ghi chú: @item.Note</div>
+                                        }
+                                        @if (!item.Dish.IsAvailable)
+                                        {
+                                            <span class="badge bg-danger mt-1">Tạm hết món — sẽ không tính vào đơn</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between justify-content-sm-end gap-3">
+                                    <div class="qty-stepper">
+                                        <button type="button" class="js-cart-qty-btn" data-delta="dec" aria-label="Giảm">&minus;</button>
+                                        <input type="text" class="js-cart-qty-input" value="@item.Quantity" readonly aria-label="Số lượng" />
+                                        <button type="button" class="js-cart-qty-btn" data-delta="inc" aria-label="Tăng">+</button>
+                                    </div>
+
+                                    <div class="text-end" style="min-width: 105px;">
+                                        <div class="fw-bold text-brick js-cart-line-total">@lineTotal.ToString("N0")đ</div>
+                                    </div>
+
+                                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill js-cart-remove-btn" title="Xóa món">
+                                        &times;
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.AvailablePromotions.Any())
+                    {
+                        <div class="p-4 bg-white rounded-4 border mt-2">
+                            <h3 class="h6 font-display mb-3">Mã Khuyến Mãi Gợi Ý</h3>
+                            <div class="row g-2">
+                                @foreach (var promo in Model.AvailablePromotions)
+                                {
+                                    var label = promo.DiscountType == DiscountType.Percentage
+                                        ? $"Giảm {promo.DiscountValue:0}%"
+                                        : $"Giảm {promo.DiscountValue:N0}đ";
+                                    <div class="col-md-4">
+                                        <div class="p-3 rounded-3 bg-cream-soft border h-100 d-flex flex-column justify-content-between">
+                                            <div>
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <strong class="text-brick small">@promo.Code</strong>
+                                                    <span class="badge bg-warning text-dark">@label</span>
+                                                </div>
+                                                <div class="small text-warm-muted mb-2">Đơn từ @promo.MinOrderAmount.ToString("N0")đ</div>
+                                            </div>
+                                            <button type="button" class="btn-bbq-outline-dark btn-bbq-sm js-quick-apply-voucher" data-code="@promo.Code">
+                                                Áp dụng mã
+                                            </button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Summary -->
+                <div class="col-lg-4">
+                    <div class="summary-card-sticky">
+                        <h2 class="h4 font-display mb-3">Tóm Tắt Đơn Hàng</h2>
+
+                        <form id="cart-voucher-form" class="mb-3">
+                            <label for="cart-voucher-input" class="form-label small fw-semibold text-warm-muted">Mã giảm giá</label>
+                            <div class="input-group">
+                                <input id="cart-voucher-input" type="text" class="form-control text-uppercase" value="@Model.AppliedVoucherCode" placeholder="Nhập mã (VD: CHAOBAN15)" />
+                                <button type="submit" class="btn btn-dark px-3">Áp dụng</button>
+                            </div>
+                        </form>
+
+                        <div id="cart-applied-voucher-box" class="alert alert-success py-2 px-3 small d-flex justify-content-between align-items-center @(string.IsNullOrEmpty(Model.AppliedVoucherCode) ? "d-none" : "")">
+                            <span>Đang áp dụng: <strong id="cart-applied-voucher-code">@Model.AppliedVoucherCode</strong></span>
+                            <button id="cart-remove-voucher-btn" type="button" class="btn-close btn-sm" aria-label="Gỡ mã"></button>
+                        </div>
+
+                        <div class="d-grid gap-2 small border-top border-bottom py-3 my-3">
+                            <div class="d-flex justify-content-between">
+                                <span class="text-warm-muted">Tạm tính</span>
+                                <strong id="cart-subtotal">@Model.SubTotal.ToString("N0")đ</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-warm-muted">Phí giao hàng dự kiến</span>
+                                <strong id="cart-shipping">@(Model.ShippingFee <= 0 ? "Miễn phí" : Model.ShippingFee.ToString("N0") + "đ")</strong>
+                            </div>
+                            <div id="cart-discount-row" class="d-flex justify-content-between text-success @(Model.DiscountAmount <= 0 ? "d-none" : "")">
+                                <span>Giảm giá ưu đãi</span>
+                                <strong id="cart-discount">-@Model.DiscountAmount.ToString("N0")đ</strong>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-baseline mb-4">
+                            <span class="fw-semibold">Tổng thanh toán</span>
+                            <span id="cart-total" class="fs-4 font-display fw-bold text-brick">@Model.TotalAmount.ToString("N0")đ</span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a asp-controller="Checkout" asp-action="Index" class="btn-bbq-primary text-center">Tiến hành thanh toán &rarr;</a>
+                            <a asp-controller="Menu" asp-action="Index" class="btn-bbq-outline-dark text-center">Tiếp tục chọn món</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

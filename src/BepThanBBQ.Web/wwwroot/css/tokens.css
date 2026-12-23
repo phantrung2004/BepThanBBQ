@@ -1,0 +1,52 @@
+/* ==========================================================================
+   BẾP THAN BBQ — DESIGN TOKENS
+   Brand Palette: Charcoal Black, Brick Red, Gold, Warm Cream, White
+   ========================================================================== */
+:root {
+  /* Core Brand Colors */
+  --bbq-charcoal: #171717;
+  --bbq-charcoal-soft: #221F1D;
+  --bbq-charcoal-elevated: #2A2522;
+  --bbq-brick: #805044;
+  --bbq-brick-hover: #704137;
+  --bbq-brick-dark: #654039;
+  --bbq-gold: #D5CDC0;
+  --bbq-gold-light: #E7E1D8;
+  --bbq-gold-dark: #75644F;
+  --bbq-cream: #F2F0EC;
+  --bbq-cream-soft: #F7F7F6;
+  --bbq-white: #FFFFFF;
+
+  /* Semantic Text & Surfaces */
+  --bbq-text-dark: #1E1B18;
+  --bbq-text-muted: #655B52;
+  --bbq-text-light: #F2F0EC;
+  --bbq-text-light-muted: rgba(242, 232, 216, 0.74);
+  --bbq-border-light: rgba(23, 23, 23, 0.1);
+  --bbq-border-gold: rgba(201, 155, 84, 0.35);
+
+  /* Typography */
+  --font-display: Arial, sans-serif;
+  --font-sans: Arial, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 16px rgba(23, 23, 23, 0.06);
+  --shadow-md: 0 12px 32px rgba(23, 23, 23, 0.12);
+  --shadow-lg: 0 24px 56px rgba(23, 23, 23, 0.22);
+  --shadow-gold: 0 10px 30px rgba(201, 155, 84, 0.2);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.22s;
+  --duration-base: 0.38s;
+  --duration-slow: 0.72s;
+
+  /* Layout */
+  --header-height: 78px;
+}

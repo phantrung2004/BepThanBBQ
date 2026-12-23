@@ -1,0 +1,263 @@
+@model BepThanBBQ.Web.Models.ViewModels.Home.HomeViewModel
+@using BepThanBBQ.Web.Models.Enums
+@{
+    ViewData["Title"] = $"{Model.RestaurantName} — {Model.Slogan}";
+    ViewData["MetaDescription"] = "Nhà hàng BẾP THAN BBQ — Nướng ngon, Tròn vị Việt. Đặt bàn trực tuyến và đặt món nướng than hoa thượng hạng giao tận nơi.";
+}
+
+<!-- Giới thiệu nhà hàng -->
+<section class="home-hero home-hero-basic">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-6">
+                <h1 class="home-hero__title">@Model.RestaurantName</h1>
+                <p class="home-hero__lead">Nhà hàng phục vụ các món nướng, lẩu và combo. Khách hàng có thể đặt bàn hoặc đặt món trực tuyến.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/dat-ban" class="btn-bbq-primary">Đặt bàn</a>
+                    <a asp-controller="Menu" asp-action="Index" class="btn-bbq-outline-dark">Xem thực đơn</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <img class="home-basic-photo" src="~/images/hero/hero-bbq.jpg" alt="Món nướng Bếp Than BBQ" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. CATEGORY STRIP -->
+<section class="section-pad-sm bg-cream">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+            <div>
+                <h2 class="section-title mb-0">Tinh Hoa Thực Đơn Bếp Than</h2>
+            </div>
+            <a asp-controller="Menu" asp-action="Index" class="fw-semibold text-brick">
+                Xem toàn bộ thực đơn &rarr;
+            </a>
+        </div>
+
+        <div class="category-strip-grid">
+            @{
+                var catIndex = 0;
+                string[] icons = ["&#129385;", "&#127830;", "&#129424;", "&#128293;", "&#127858;", "&#129367;", "&#127865;"];
+            }
+            @foreach (var cat in Model.Categories)
+            {
+                var icon = icons[catIndex % icons.Length];
+                var delay = (catIndex % 4) + 1;
+                catIndex++;
+                <div>
+                    <a asp-controller="Menu" asp-action="Index" asp-route-category="@cat.Slug" class="category-tile">
+                        <div>
+                            <div class="category-tile__icon">@Html.Raw(icon)</div>
+                            <h3 class="h6 font-display mb-1">@cat.Name</h3>
+                        </div>
+                        <span class="small text-warm-muted mt-2">@cat.DishCount món &rarr;</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 3. BEST SELLER & FEATURED DISHES -->
+<section class="section-pad bg-white-pure">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:680px;">
+            <h2 class="section-title">Tuyệt Tác Nướng Than Hoa</h2>
+            <p class="section-subtitle mx-auto">
+                Một số món ăn trong thực đơn.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @{ var dishIdx = 0; }
+            @foreach (var dish in Model.BestSellerDishes)
+            {
+                var delay = (dishIdx % 4) + 1;
+                dishIdx++;
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <partial name="_DishCard" model="dish" />
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="Menu" asp-action="Index" class="btn-bbq-outline-dark">
+                Khám phá tất cả @Model.TotalDishes món ăn &rarr;
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 4. CULINARY STORY & ANIMATED COUNTERS -->
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="story-image-frame">
+                    <img src="~/images/hero/story-charcoal.jpg"
+                         alt="Nghệ thuật nướng than hoa tại Bếp Than BBQ"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='/images/dishes/dish-pork.jpg';" />
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="section-title">Ngọn Lửa Than Hồng &amp; Gia Vị Bản Địa</h2>
+                <p class="text-warm-muted mb-3">
+                    Tại <strong>@Model.RestaurantName</strong>, chúng tôi tin rằng linh hồn của một bữa tiệc nướng nằm ở sự giao hòa giữa than hoa trắng tinh khiết, độ chín vừa vặn và lớp sốt ướp đậm đà hương vị Việt: mắm nhĩ Phú Quốc, mật ong rừng Tây Nguyên, sả ớt và hạt mắc khén Tây Bắc.
+                </p>
+                <p class="text-warm-muted mb-4">
+                    Hệ thống bếp hút khói âm bàn hiện đại giúp thực khách tận hưởng trọn vẹn hương thơm quyến rũ mà không lo ám khói.
+                </p>
+
+                <a asp-controller="Home" asp-action="About" class="btn-bbq-primary">
+                    Xem giới thiệu
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. COMBO DARK SHOWCASE -->
+@if (Model.ComboDishes.Any())
+{
+    <section class="section-pad bg-white-pure">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5">
+                <div>
+                    <h2 class="section-title mb-2">Combo Tiệc Nướng Đẳng Cấp</h2>
+                    <p class="section-subtitle mb-0">
+                        Các combo dành cho nhóm khách.
+                    </p>
+                </div>
+                <a asp-controller="Menu" asp-action="Index" asp-route-category="combo-tiec-nuong" class="btn-bbq-outline-dark btn-bbq-sm">
+                    Xem tất cả Combo &rarr;
+                </a>
+            </div>
+
+            <div class="row g-4">
+                @{
+                    var comboViewData = new ViewDataDictionary(ViewData) { ["DarkCard"] = false };
+                    var comboIdx = 0;
+                }
+                @foreach (var combo in Model.ComboDishes)
+                {
+                    comboIdx++;
+                    <div class="col-12 col-md-4">
+                        <partial name="_DishCard" model="combo" view-data="comboViewData" />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- 6. ACTIVE PROMOTIONS -->
+@if (Model.ActivePromotions.Any())
+{
+    <section class="section-pad bg-cream">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5">
+                <div>
+                    <h2 class="section-title mb-2">Ưu Đãi Đặc Quyền</h2>
+                    <p class="section-subtitle mb-0">
+                        Sao chép nhanh mã ưu đãi để áp dụng khi đặt món trực tuyến tại @Model.RestaurantName.
+                    </p>
+                </div>
+                <a asp-controller="Promotion" asp-action="Index" class="fw-semibold text-brick">
+                    Xem tất cả ưu đãi &rarr;
+                </a>
+            </div>
+
+            <div class="row g-4">
+                @{ var promoIdx = 0; }
+                @foreach (var promo in Model.ActivePromotions)
+                {
+                    promoIdx++;
+                    var discountLabel = promo.DiscountType == DiscountType.Percentage
+                        ? $"GIẢM {promo.DiscountValue:0}%"
+                        : $"GIẢM {promo.DiscountValue:N0}đ";
+
+                    <div class="col-12 col-md-4">
+                        <div class="voucher-card">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                <span class="bbq-badge bbq-badge--hot">@discountLabel</span>
+                                <span class="small text-warm-muted">HSD: @promo.EndDate.ToString("dd/MM/yyyy")</span>
+                            </div>
+                            <h3 class="h5 font-display mb-2">@promo.Title</h3>
+                            <p class="small text-warm-muted mb-3">@promo.Description</p>
+                            <div class="small text-warm-muted mb-3">
+                                Đơn tối thiểu: <strong class="text-dark">@promo.MinOrderAmount.ToString("N0")đ</strong>
+                            </div>
+                            <div class="voucher-card__code-box">
+                                <span class="voucher-card__code">@promo.Code</span>
+                                <button type="button" class="btn-bbq-primary btn-bbq-sm js-copy-code" data-code="@promo.Code">
+                                    Sao chép
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- 7. AMBIANCE & TESTIMONIALS -->
+<section class="section-pad bg-charcoal-soft">
+    <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <h2 class="section-title text-white">Ấm Cúng, Sang Trọng &amp; Đậm Chất Việt</h2>
+                <p class="text-cream-muted mb-4">
+                    Ba phân khu linh hoạt đáp ứng mọi nhu cầu tiếp khách, họp mặt gia đình hay tiệc sinh nhật riêng tư:
+                </p>
+
+                <div class="d-grid gap-3">
+                    <div class="p-3 rounded-3 border border-warning-subtle bg-dark bg-opacity-50">
+                        <h3 class="h6 text-gold font-display mb-1">Khu Bàn Trong Nhà</h3>
+                        <p class="small text-cream-muted mb-0">Ánh đèn vàng dịu, bàn gỗ tối màu trang bị bếp than hút khói hiện đại.</p>
+                    </div>
+                    <div class="p-3 rounded-3 border border-warning-subtle bg-dark bg-opacity-50">
+                        <h3 class="h6 text-gold font-display mb-1">Khu Sân Vườn Đèn Lồng</h3>
+                        <p class="small text-cream-muted mb-0">Thoáng đãng, lãng mạn cho những buổi tối sum vầy cùng bạn bè.</p>
+                    </div>
+                    <div class="p-3 rounded-3 border border-warning-subtle bg-dark bg-opacity-50">
+                        <h3 class="h6 text-gold font-display mb-1">Phòng VIP Riêng Tư (10–16 khách)</h3>
+                        <p class="small text-cream-muted mb-0">Không gian tách biệt sang trọng cho tiệc doanh nghiệp &amp; kỷ niệm gia đình.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="story-image-frame">
+                    <img src="~/images/hero/ambiance-interior.jpg"
+                         alt="Không gian sang trọng tại Bếp Than BBQ"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='/images/hero/hero-bbq.jpg';" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 8. RESERVATION CONVERSION CTA -->
+<section class="section-pad-sm bg-cream">
+    <div class="container">
+        <div class="p-4 p-md-5 rounded-4 bg-charcoal text-light d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4 border border-warning-subtle shadow-lg">
+            <div>
+                <h2 class="font-display text-white mb-2">Đặt bàn tại nhà hàng</h2>
+                <p class="text-cream-muted mb-0">
+                    Mở cửa mỗi ngày @Model.OpeningHours · Hotline hỗ trợ nhanh: <strong class="text-gold">@Model.Hotline</strong>
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-3 flex-shrink-0">
+                <a href="/dat-ban" class="btn-bbq-gold">Đặt bàn trực tuyến</a>
+                <a asp-controller="Menu" asp-action="Index" class="btn-bbq-outline">Đặt món giao tận nơi</a>
+            </div>
+        </div>
+    </div>
+</section>

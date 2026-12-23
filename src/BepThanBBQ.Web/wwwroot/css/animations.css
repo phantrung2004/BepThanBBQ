@@ -1,0 +1,158 @@
+/* ==========================================================================
+   BẾP THAN BBQ — MOTION & ANIMATION SYSTEM
+   Subtle luxury transitions, charcoal embers, scroll reveals
+   ========================================================================== */
+
+/* Hero Staggered Entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.085);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+.hero-bg-motion {
+  animation: heroKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-animate { opacity: 1; }
+
+.hero-animate-1 { animation-delay: 0.1s; }
+.hero-animate-2 { animation-delay: 0.24s; }
+.hero-animate-3 { animation-delay: 0.38s; }
+.hero-animate-4 { animation-delay: 0.52s; }
+
+/* Floating Charcoal Embers */
+.ember-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-280px) translateX(var(--ember-drift, 18px)) scale(0.25);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFD28A 0%, #D95338 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(217, 83, 56, 0.75);
+  animation: emberRise var(--ember-duration, 7s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+/* Content is visible without JavaScript. */
+[data-reveal] { opacity:1; transform:none; }
+
+/* Button Sheen Sweep */
+.btn-bbq-primary::after,
+.btn-bbq-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.65s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-bbq-primary:hover::after,
+.btn-bbq-gold:hover::after {
+  left: 140%;
+}
+
+/* Cart Badge Bounce */
+@keyframes cartBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.38); }
+  65% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.cart-badge-bump {
+  animation: cartBounce 0.48s var(--ease-luxury);
+}
+
+/* Toast Slide-In */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.bbq-toast-enter {
+  animation: toastSlideIn 0.35s var(--ease-luxury) forwards;
+}
+
+/* Gentle Charcoal Pulse */
+@keyframes charcoalGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(201, 155, 84, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(201, 155, 84, 0);
+  }
+}
+
+.pulse-gold {
+  animation: charcoalGlow 2.8s infinite;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-motion,
+  .ember-particle,
+  .pulse-gold {
+    animation: none !important;
+  }
+
+  .hero-animate,
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

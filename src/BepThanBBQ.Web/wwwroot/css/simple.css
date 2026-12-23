@@ -1,0 +1,68 @@
+/* Giao diện đơn giản, giữ nguyên bố cục và chức năng. */
+:root { --font-display: Arial, sans-serif; --font-sans: Arial, sans-serif; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 8px; --radius-pill: 6px; --shadow-sm: none; --shadow-md: none; --shadow-lg: none; --shadow-gold: none; }
+body { font-family: Arial, sans-serif; }
+*, *::before, *::after { box-shadow: none !important; }
+/* Do not disable Bootstrap interaction transitions globally. */
+.hero-animate, .hero-bg-motion, [data-reveal], .pulse-gold, .cart-badge-bump, .bbq-toast-enter { animation: none !important; transition: none !important; }
+[data-reveal], .hero-animate { opacity: 1 !important; visibility: visible !important; transform: none !important; will-change: auto !important; }
+.home-hero__media img { transform: none !important; }
+.home-hero__overlay { background: rgba(0,0,0,.55) !important; }
+.home-hero__title { font-size: clamp(2rem, 4vw, 3rem) !important; }
+.btn, .rounded-pill { border-radius: 5px !important; }
+.btn { background-image: none !important; }
+.ember-canvas, .ember-particle { display: none !important; }
+
+.home-hero { min-height: 480px; padding-top: calc(var(--header-height) + 2rem); padding-bottom: 2rem; }
+@media (max-width: 576px) { .home-hero { min-height: 420px; } }
+
+/* Màu phẳng, hạn chế trang trí; không thay đổi nghiệp vụ. */
+html { scroll-behavior: auto; }
+.bbq-header, .bbq-header.is-scrolled { background: #303030; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid #555; }
+.btn-bbq-primary, .btn-bbq-primary:hover { background: var(--bbq-brick); color: #fff; }
+.btn-bbq-gold, .btn-bbq-gold:hover { background: #e5e0d8; color: #252525; }
+.btn-bbq-primary:hover, .btn-bbq-gold:hover, .btn-bbq-outline:hover, .btn-bbq-outline-dark:hover, .dish-card:hover, .voucher-card:hover, .category-tile:hover, .dish-card:hover .dish-card__img, .back-to-top-btn:hover { transform: none; }
+.page-hero { background: #383838; }
+.page-hero::after { background: none; }
+.section-eyebrow::before, .section-eyebrow::after { display: none; }
+.section-eyebrow { letter-spacing: .04em; }
+.section-title { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.section-pad { padding: 3rem 0; }
+.section-pad-sm { padding: 2rem 0; }
+.bbq-nav-link::after { display: none; }
+.bbq-chat-toggle, .bbq-chat-head, .bbq-chat-msg.user, .bbq-chat-form button { background: #805044; }
+.bbq-chat-panel, .bbq-chat-msg, .bbq-chat-toggle, .bbq-chat-quick button, .bbq-chat-form input, .bbq-chat-form button { border-radius: 5px; }
+.bbq-chat-panel { background: #fff; border-color: #ccc; }
+.bbq-chat-msg.bot { background: #f0f0ee; }
+.bbq-chat-quick button { border-color: #bbb; color: #444; }
+.home-hero__overlay { background: rgba(0,0,0,.62) !important; }
+:focus-visible { outline: 2px solid #805044; outline-offset: 2px; }
+
+/* Giao diện cơ bản: màu phẳng, khoảng cách vừa phải, không hiệu ứng. */
+:root { --bbq-brick:#75473d; --bbq-brick-dark:#654039; --bbq-cream:#f5f5f5; --bbq-cream-soft:#fff; --bbq-text-muted:#555; --radius-sm:3px; --radius-md:4px; --radius-lg:4px; --radius-xl:4px; --radius-pill:4px; }
+body { background:#fff; line-height:1.5; }
+h1,h2,h3,h4,.font-display { letter-spacing:normal; }
+.home-hero.home-hero-basic { min-height:0; padding:calc(var(--header-height) + 24px) 0 24px; background:#f5f5f5; color:#222; }
+.home-hero-basic .home-hero__title { color:#222; font-size:2rem !important; margin-bottom:12px; }
+.home-hero-basic .home-hero__lead { color:#444; font-size:1rem; margin-bottom:16px; }
+.home-basic-photo { width:100%; height:240px; object-fit:cover; border:1px solid #ddd; border-radius:4px; }
+.section-pad,.section-pad-sm { padding:24px 0; }
+.section-title { font-size:1.5rem; }
+.section-eyebrow { display:none; }
+.category-tile__icon { display:none; }
+.category-tile { padding:12px; border:1px solid #ddd; }
+.dish-card,.voucher-card,.story-image-frame { border:1px solid #ddd; border-radius:4px; }
+.dish-card__body { padding:12px; }
+.dish-card__title { font-size:1rem; }
+.dish-card__footer { border-top:1px solid #ddd; }
+.btn-bbq-primary,.btn-bbq-gold,.btn-bbq-outline,.btn-bbq-outline-dark { padding:8px 14px; border-radius:4px; font-weight:500; background-image:none; }
+.btn-bbq-primary,.btn-bbq-primary:hover { background:#75473d; }
+.btn-bbq-gold,.btn-bbq-gold:hover { background:#e5e5e5; color:#222; }
+.voucher-card::before,.voucher-card::after { display:none; }
+.page-hero { background:#333; }
+.bbq-footer { border-top:1px solid #555; }
+@media(max-width:767px) { .home-basic-photo { height:180px; } }
+
+/* Decorative layers must never intercept clicks. */
+.home-hero__overlay, .home-hero__media, .ember-canvas, .btn-bbq-primary::after, .btn-bbq-gold::after { pointer-events:none; }
+.home-hero-basic > .container { position:relative; z-index:3; }
+.btn-bbq-primary::after, .btn-bbq-gold::after { display:none; }

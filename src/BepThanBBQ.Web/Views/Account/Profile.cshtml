@@ -1,0 +1,89 @@
+@model BepThanBBQ.Web.Models.ViewModels.Account.ProfileViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân — BẾP THAN BBQ";
+}
+
+<section class="page-hero" style="padding-bottom:2.5rem;">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb mb-0">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span class="text-gold">Tài khoản cá nhân</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-3">
+                <partial name="_AccountSidebar" />
+            </div>
+
+            <div class="col-lg-9 d-grid gap-4">
+                <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+                    <h1 class="h4 font-display mb-3">Thông Tin Cá Nhân</h1>
+                    <form method="post" asp-controller="Account" asp-action="Profile" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label small fw-semibold"></label>
+                                <input asp-for="Email" class="form-control bg-light" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="FullName" class="form-label small fw-semibold"></label>
+                                <input asp-for="FullName" class="form-control" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label small fw-semibold"></label>
+                                <input asp-for="PhoneNumber" class="form-control" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label small fw-semibold"></label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control" />
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Address" class="form-label small fw-semibold"></label>
+                                <input asp-for="Address" class="form-control" />
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn-bbq-primary btn-bbq-sm">Lưu thay đổi</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="p-4 p-md-5 bg-white rounded-4 border shadow-sm">
+                    <h2 class="h5 font-display mb-3">Đổi Mật Khẩu</h2>
+                    <form method="post" asp-controller="Account" asp-action="ChangePassword">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold" for="CurrentPassword">Mật khẩu hiện tại</label>
+                                <input id="CurrentPassword" name="CurrentPassword" type="password" class="form-control" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold" for="NewPassword">Mật khẩu mới</label>
+                                <input id="NewPassword" name="NewPassword" type="password" class="form-control" minlength="6" required />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold" for="ConfirmNewPassword">Xác nhận mật khẩu mới</label>
+                                <input id="ConfirmNewPassword" name="ConfirmNewPassword" type="password" class="form-control" minlength="6" required />
+                            </div>
+                            <div class="col-12 pt-1">
+                                <button type="submit" class="btn-bbq-outline-dark btn-bbq-sm">Cập nhật mật khẩu</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

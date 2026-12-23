@@ -1,0 +1,53 @@
+@model List<BepThanBBQ.Web.Models.ViewModels.Admin.StaffRowVm>
+@{
+    ViewData["Title"] = "Quản Lý Nhân Viên";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="small text-warm-muted">Tổng cộng <strong>@Model.Count</strong> nhân sự nội bộ</div>
+    <a asp-action="Create" class="btn btn-danger rounded-pill px-4">+ Thêm nhân viên</a>
+</div>
+
+<div class="admin-card overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Họ tên</th>
+                    <th>Email / SĐT</th>
+                    <th>Chức danh</th>
+                    <th>Vai trò</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@s.FullName</td>
+                        <td>
+                            <div>@s.Email</div>
+                            <div class="text-warm-muted">@s.PhoneNumber</div>
+                        </td>
+                        <td>@(s.StaffTitle ?? "Nhân viên")</td>
+                        <td>
+                            <span class="badge @(s.Role == AppRoles.Admin ? "bg-danger" : "bg-dark")">@s.Role</span>
+                        </td>
+                        <td>
+                            <span class="badge @(s.IsActive ? "bg-success" : "bg-secondary")">@(s.IsActive ? "Hoạt động" : "Tạm khóa")</span>
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3">Sửa</a>
+                            <form asp-action="ToggleStatus" asp-route-id="@s.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm @(s.IsActive ? "btn-outline-danger" : "btn-outline-success") rounded-pill px-3">
+                                    @(s.IsActive ? "Khóa" : "Mở")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

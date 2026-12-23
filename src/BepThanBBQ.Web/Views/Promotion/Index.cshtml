@@ -1,0 +1,96 @@
+@model BepThanBBQ.Web.Models.ViewModels.Promotion.PromotionIndexViewModel
+@using BepThanBBQ.Web.Models.Enums
+@{
+    ViewData["Title"] = $"Khuyến mãi & Voucher — {Model.RestaurantName}";
+}
+
+<section class="page-hero">
+    <div class="container page-hero__inner">
+        <div class="bbq-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span class="text-gold">Khuyến mãi</span>
+        </div>
+        <h1 class="display-5 font-display text-white mb-2">Ưu Đãi &amp; Mã Giảm Giá</h1>
+        <p class="text-cream-muted mb-0" style="max-width:640px;">
+            Tận hưởng đại tiệc nướng than hoa trọn vị với các chương trình khuyến mãi hấp dẫn dành riêng cho thực khách @Model.RestaurantName.
+        </p>
+    </div>
+</section>
+
+<section class="section-pad bg-cream-soft">
+    <div class="container">
+        @if (Model.ActivePromotions.Any())
+        {
+            <div class="row g-4">
+                @{ var idx = 0; }
+                @foreach (var promo in Model.ActivePromotions)
+                {
+                    idx++;
+                    var delay = ((idx - 1) % 3) + 1;
+                    var discountLabel = promo.DiscountType == DiscountType.Percentage
+                        ? $"GIẢM {promo.DiscountValue:0}%"
+                        : $"GIẢM {promo.DiscountValue:N0}đ";
+
+                    <div class="col-12 col-md-6 col-lg-4" data-reveal="up" data-reveal-delay="@delay">
+                        <div class="voucher-card">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                <span class="bbq-badge bbq-badge--hot">@discountLabel</span>
+                                <span class="small text-warm-muted">HSD: @promo.EndDate.ToString("dd/MM/yyyy")</span>
+                            </div>
+
+                            <h2 class="h5 font-display mb-2">@promo.Title</h2>
+                            <p class="small text-warm-muted mb-3">@promo.Description</p>
+
+                            <ul class="list-unstyled small text-warm-muted d-grid gap-1 mb-4">
+                                <li>&#8226; Đơn tối thiểu: <strong class="text-dark">@promo.MinOrderAmount.ToString("N0")đ</strong></li>
+                                @if (promo.MaxDiscountAmount.HasValue)
+                                {
+                                    <li>&#8226; Giảm tối đa: <strong class="text-dark">@promo.MaxDiscountAmount.Value.ToString("N0")đ</strong></li>
+                                }
+                                @if (promo.UsageLimit.HasValue)
+                                {
+                                    var remaining = Math.Max(0, promo.UsageLimit.Value - promo.UsedCount);
+                                    <li>&#8226; Còn lại: <strong class="text-brick">@remaining lượt</strong></li>
+                                }
+                            </ul>
+
+                            <div class="voucher-card__code-box">
+                                <span class="voucher-card__code">@promo.Code</span>
+                                <button type="button" class="btn-bbq-primary btn-bbq-sm js-copy-code" data-code="@promo.Code">
+                                    Sao chép mã
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 bg-white rounded-4 border">
+                <h2 class="h4 font-display mb-2">Hiện chưa có chương trình khuyến mãi mới</h2>
+                <p class="text-warm-muted mb-4">Vui lòng quay lại sau hoặc khám phá các Combo tiệc nướng tiết kiệm.</p>
+                <a asp-controller="Menu" asp-action="Index" asp-route-category="combo-tiec-nuong" class="btn-bbq-primary">Xem Combo tiệc nướng</a>
+            </div>
+        }
+
+        <div class="mt-5 p-4 p-md-5 rounded-4 bg-white border shadow-sm" data-reveal="up">
+            <h2 class="h4 font-display mb-3">Hướng dẫn sử dụng mã ưu đãi</h2>
+            <div class="row g-3 small text-warm-muted">
+                <div class="col-md-4">
+                    <strong class="text-brick d-block mb-1">Bước 1: Sao chép mã</strong>
+                    Nhấn nút <em>Sao chép mã</em> tại thẻ ưu đãi phù hợp với giá trị đơn hàng của bạn.
+                </div>
+                <div class="col-md-4">
+                    <strong class="text-brick d-block mb-1">Bước 2: Chọn món vào giỏ</strong>
+                    Truy cập <a asp-controller="Menu" asp-action="Index" class="text-decoration-underline text-dark">Thực đơn</a> để thêm các món nướng hoặc combo yêu thích.
+                </div>
+                <div class="col-md-4">
+                    <strong class="text-brick d-block mb-1">Bước 3: Áp dụng khi thanh toán</strong>
+                    Dán mã tại Giỏ hàng / Thanh toán để hệ thống tự động khấu trừ trước khi xác nhận đơn.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,90 @@
+@model BepThanBBQ.Web.Models.Entities.Dish
+@{
+    var isDark = (ViewData["DarkCard"] as bool?) ?? false;
+    var discountPercent = Model.OriginalPrice.HasValue && Model.OriginalPrice.Value > Model.Price
+        ? (int)Math.Round((Model.OriginalPrice.Value - Model.Price) / Model.OriginalPrice.Value * 100m)
+        : 0;
+    var spiceText = Model.SpiceLevel switch
+    {
+        1 => "Cay nhẹ",
+        2 => "Cay vừa",
+        3 => "Cay nồng",
+        _ => "Không cay"
+    };
+}
+
+<article class="dish-card @(isDark ? "dish-card--dark" : "")">
+    <div class="dish-card__media">
+        <a asp-controller="Menu" asp-action="Details" asp-route-slug="@Model.Slug">
+            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "/images/dishes/dish-combo.jpg" : Model.ImageUrl)"
+                 alt="@Model.Name"
+                 class="dish-card__img"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='/images/dishes/dish-combo.jpg';" />
+        </a>
+
+        <div class="dish-card__badges">
+            @if (Model.IsBestSeller)
+            {
+                <span class="bbq-badge bbq-badge--hot">Bán chạy</span>
+            }
+            @if (Model.IsFeatured)
+            {
+                <span class="bbq-badge bbq-badge--gold">Đặc sắc</span>
+            }
+            @if (Model.IsNew)
+            {
+                <span class="bbq-badge bbq-badge--new">Món mới</span>
+            }
+        </div>
+
+        @if (discountPercent > 0)
+        {
+            <span class="bbq-badge bbq-badge--sale">-@discountPercent%</span>
+        }
+    </div>
+
+    <div class="dish-card__body">
+        <div class="dish-card__meta">
+            <span>@(Model.Category?.Name ?? "Món nướng")</span>
+            @if (Model.SpiceLevel > 0)
+            {
+                <span>&#127798; @spiceText</span>
+            }
+            else if (!string.IsNullOrWhiteSpace(Model.ServingSize))
+            {
+                <span>@Model.ServingSize</span>
+            }
+        </div>
+
+        <h3 class="dish-card__title">
+            <a asp-controller="Menu" asp-action="Details" asp-route-slug="@Model.Slug">@Model.Name</a>
+        </h3>
+
+        <p class="dish-card__desc">@Model.ShortDescription</p>
+
+        <div class="dish-card__footer">
+            <div class="dish-price">
+                <span class="dish-price__current">@Model.Price.ToString("N0")đ</span>
+                @if (Model.OriginalPrice.HasValue && Model.OriginalPrice.Value > Model.Price)
+                {
+                    <span class="dish-price__old">@Model.OriginalPrice.Value.ToString("N0")đ</span>
+                }
+            </div>
+
+            @if (Model.IsAvailable)
+            {
+                <button type="button"
+                        class="btn-bbq-primary btn-bbq-sm js-add-to-cart"
+                        data-dish-id="@Model.Id"
+                        data-quantity="1">
+                    + Thêm giỏ
+                </button>
+            }
+            else
+            {
+                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-2">Tạm hết</span>
+            }
+        </div>
+    </div>
+</article>
